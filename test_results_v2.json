@@ -1,0 +1,37 @@
+{
+  "passed": 88,
+  "failed": 0,
+  "skipped": 0,
+  "errors": [],
+  "fixes": [],
+  "screenshots": [
+    "D:\\3\\En\\test_output\\screenshots_v2\\P0_01_init_1781827353581.png",
+    "D:\\3\\En\\test_output\\screenshots_v2\\P0_02_bottom_1781827394330.png",
+    "D:\\3\\En\\test_output\\screenshots_v2\\P0_03_map_1781827396265.png",
+    "D:\\3\\En\\test_output\\screenshots_v2\\P0_04_train_1781827398567.png",
+    "D:\\3\\En\\test_output\\screenshots_v2\\P0_06_wb_1781827401261.png",
+    "D:\\3\\En\\test_output\\screenshots_v2\\P1_01_res_1781827403192.png",
+    "D:\\3\\En\\test_output\\screenshots_v2\\P1_02_diag_1781827409584.png",
+    "D:\\3\\En\\test_output\\screenshots_v2\\P1_03_parent_1781827410553.png",
+    "D:\\3\\En\\test_output\\screenshots_v2\\P1_04_garden_1781827412510.png",
+    "D:\\3\\En\\test_output\\screenshots_v2\\P1_05_badges_1781827414475.png",
+    "D:\\3\\En\\test_output\\screenshots_v2\\P2_mobile_1781827428299.png",
+    "D:\\3\\En\\test_output\\screenshots_v2\\P2_printable_1781827429117.png"
+  ],
+  "startTime": "2026-06-19T00:02:29.311Z",
+  "endTime": "2026-06-19T00:04:02.713Z",
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+    "Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin",
+    "Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin",
+    "Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin",
+    "Failed to load resource: net::ERR_BLOCKED_BY_RESPONSE.NotSameOrigin",
+    "Failed to load resource: the server responded with a status of 403 ()",
+    "Failed to load resource: the server responded with a status of 403 ()",
+    "Failed to load resource: the server responded with a status of 403 ()",
+    "Failed to load resource: the server responded with a status of 403 ()"
+  ],
+  "total": 88,
+  "passRate": "100.0%",
+  "strictPassRate": "100.0%"
+}
