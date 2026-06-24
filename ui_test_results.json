@@ -1,0 +1,540 @@
+{
+  "testSuite": "UI Auto Test",
+  "timestamp": "2026-06-22T04:26:39.197Z",
+  "target": "http://localhost:54814",
+  "total": 88,
+  "passed": 85,
+  "failed": 0,
+  "skipped": 3,
+  "passRate": "100%",
+  "results": [
+    {
+      "id": "UI-001",
+      "name": "页面加载成功",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-002",
+      "name": "页面标题包含冒险岛/英语",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-003",
+      "name": "加载占位已消失",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-004",
+      "name": "地图网格 (#map-grid) 已渲染，包含子节点",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-005",
+      "name": "阶段指示器 (#stage-label) 显示: \"第1阶段 · 魔法森林\"",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-006",
+      "name": "灯塔区域 (#lighthouse-section) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-007",
+      "name": "回声广场区域 (#echo-square-section) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-008",
+      "name": "激励健康度面板 (#motivation-health-panel) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-009",
+      "name": "新手探险指南 (#quickstart-panel) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-010",
+      "name": "点击地图节点 → 导航到训练场",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-011",
+      "name": "训练标签页 (.training-tab) 存在，共 5 个",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-012",
+      "name": "训练标签切换 → 所有模块正确显示/隐藏",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-013",
+      "name": "听力播放按钮 (#btn-play-audio) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-014",
+      "name": "口语录音按钮 (#btn-record) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-015",
+      "name": "自由练习按钮 (#fp-start-btn) 不存在（动态生成）",
+      "status": "skipped",
+      "error": null
+    },
+    {
+      "id": "UI-016",
+      "name": "思辨路径 (#thinking-path) 存在，共 6 个层级",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-017",
+      "name": "思辨练习区域 (#thinking-exercise) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-018",
+      "name": "提交火花按钮 (#btn-submit-spark) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-019",
+      "name": "思辨成长档案 (#spark-archive) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-020",
+      "name": "每日反思区域 (#daily-reflection) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-021",
+      "name": "策略博物馆 (#strategy-museum) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-022",
+      "name": "周学习契约 (#weekly-contract) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-023",
+      "name": "反思选项点击 → 正确高亮",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-024",
+      "name": "宝石网格 (#gem-grid) 存在，5 颗宝石",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-025",
+      "name": "一键打磨按钮 (#btn-polish-all) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-026",
+      "name": "宝石筛选按钮 (.gem-filter-btn) 存在，共 5 个",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-027",
+      "name": "金币余额显示 (#wish-coin-amount): 115",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-028",
+      "name": "心愿卡片 (.wish-card) 存在，共 6 张",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-029",
+      "name": "激励健康度显示 (#motivation-health) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-030",
+      "name": "徽章分类 (.badge-category) 存在，共 4 个分类",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-031",
+      "name": "徽章项 (.badge-card) 存在，共 11 个徽章",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-032",
+      "name": "通行证碎片 (#passport-fragments) 存在，5 个碎片",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-033",
+      "name": "KET 彩蛋题 (.ket-easter-eggs) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-034",
+      "name": "通行证进度显示: 0/5 碎片已收集",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-035",
+      "name": "错题列表 (#wrong-answer-list) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-036",
+      "name": "错题统计: 复习中=0, 待复习=0, 已掌握=0",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-037",
+      "name": "清空错题本按钮 (#btn-clear-wrongbook) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-038",
+      "name": "诊断面板 (#diagnostic-panel) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-039",
+      "name": "诊断维度 (.dimension-item) 存在，共 5 个维度",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-040",
+      "name": "开始诊断按钮 (#btn-start-diagnostic) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-041",
+      "name": "点击\"开始诊断\" → 已触发（诊断结果可能异步加载）",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-042",
+      "name": "雷达图容器 (#radar-container) 不存在（需诊断后显示）",
+      "status": "skipped",
+      "error": null
+    },
+    {
+      "id": "UI-043",
+      "name": "热力图容器 (#diagnostic-heatmap) 不存在",
+      "status": "skipped",
+      "error": null
+    },
+    {
+      "id": "UI-044",
+      "name": "花园网格 (#garden-grid) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-045",
+      "name": "花园空状态 (#garden-empty) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-046",
+      "name": "测验容器 (#quiz-container) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-047",
+      "name": "测验题目区域 (#quiz-questions) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-048",
+      "name": "测验选项 (.mini-quiz-option) 存在，共 4 个",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-049",
+      "name": "点击测验选项 → 成功响应",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-050",
+      "name": "模式切换按钮 (#btn-mode-toggle) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-051",
+      "name": "深色模式开关 (#toggle-dark) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-052",
+      "name": "护眼模式开关 (#toggle-eye) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-053",
+      "name": "导出数据按钮 (#btn-export-data) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-054",
+      "name": "导入数据按钮 (#btn-import-data) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-055",
+      "name": "字体大小控件 (.btn-font-size) 存在，共 3 个",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-056",
+      "name": "云同步开关 (#toggle-cloud) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-057",
+      "name": "阶段筛选 (#res-stage-filter) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-058",
+      "name": "搜索输入 (#res-search-input) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-059",
+      "name": "资源分类卡片 (.resource-category-card) 存在，共 7 个",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-060",
+      "name": "点击资源分类 → 展开/折叠切换成功",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-061",
+      "name": "资源摘要卡片 (.resources-summary-card) 存在，共 4 个",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-062",
+      "name": "同意弹窗 (#consent-overlay) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-063",
+      "name": "休息提醒弹窗 (#rest-overlay) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-064",
+      "name": "冥想小站弹窗 (#meditation-overlay) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-065",
+      "name": "Sparky 关怀弹窗 (#sparky-care-overlay) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-066",
+      "name": "成就提示条 (#achievement-toast) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-067",
+      "name": "离线指示器 (#offline-indicator) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-068",
+      "name": "补给包掉落 (#supply-drop) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-069",
+      "name": "番茄钟弹窗 (#pomodoroOverlay) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-070",
+      "name": "徽章解锁弹窗 (#badge-unlock-modal) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-071",
+      "name": "心愿兑换成功弹窗 (#wish-success-modal) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-072",
+      "name": "宝石打磨弹窗 (#gem-polish-modal) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-073",
+      "name": "侧边栏 (#sidebar) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-074",
+      "name": "侧边栏切换按钮 (#btn-sidebar-toggle) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-075",
+      "name": "所有 14 个侧边栏导航项正确存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-076",
+      "name": "侧边栏个人信息 (头像/昵称/阶段) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-077",
+      "name": "模式切换按钮已点击（可能切换了专注/普通模式）",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-078",
+      "name": "深色模式切换 → 状态改变成功",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-079",
+      "name": "快速视图切换 (8 个视图) → 全部成功",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-080",
+      "name": "App Shell 结构完整 (header/main/body)",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-081",
+      "name": "Sparky AI 伙伴 (#sparky-container) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-082",
+      "name": "金币显示 (#coin-display): 115",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-083",
+      "name": "底部导航 (#bottom-nav) 存在，6 个导航项",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-084",
+      "name": "共鸣指示器 (#resonance-dot) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-085",
+      "name": "localStorage 可用",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-086",
+      "name": "学习仪表盘 (#dashboard-panel) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-087",
+      "name": "每日一句区域 (#daily-quote-section) 存在",
+      "status": "passed",
+      "error": null
+    },
+    {
+      "id": "UI-088",
+      "name": "智慧之树区域 (#wisdom-tree-section) 存在",
+      "status": "passed",
+      "error": null
+    }
+  ]
+}
