@@ -1,0 +1,1895 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>家长监护中心</title>
+<style>
+:root {
+  --primary: #4A90D9;
+  --primary-light: #EBF3FB;
+  --primary-dark: #357ABD;
+  --warm: #F5A623;
+  --warm-light: #FFF8EC;
+  --success: #7ED321;
+  --success-light: #F0FAE6;
+  --danger: #E74C3C;
+  --danger-light: #FDEDEC;
+  --warning: #F0AD4E;
+  --warning-light: #FFF9ED;
+  --bg: #F7F8FA;
+  --card: #FFFFFF;
+  --text: #2C3E50;
+  --text-secondary: #7F8C8D;
+  --text-light: #BDC3C7;
+  --border: #ECF0F3;
+  --shadow: 0 2px 12px rgba(0,0,0,0.06);
+  --radius: 12px;
+  --radius-sm: 8px;
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  background: #E8ECF1;
+  color: var(--text);
+  line-height: 1.6;
+  display:flex; justify-content:center;
+  min-height:100vh;
+}
+
+.app-container {
+  width:100%; max-width:480px;
+  background:var(--bg);
+  min-height:100vh;
+  position:relative;
+  box-shadow: var(--shadow);
+}
+
+/* Header */
+.header {
+  background: linear-gradient(135deg, #4A90D9 0%, #3D7EC5 100%);
+  color:#fff;
+  padding:16px 20px;
+  position:sticky; top:0; z-index:100;
+}
+.header-title {
+  font-size:20px; font-weight:700;
+  display:flex; align-items:center; gap:8px;
+}
+.header-title .icon { font-size:24px; }
+.header-subtitle {
+  font-size:12px; opacity:0.85; margin-top:2px;
+}
+.mode-selector {
+  display:flex; gap:6px; margin-top:12px;
+  background:rgba(255,255,255,0.15); border-radius:20px;
+  padding:3px; overflow-x:auto;
+}
+.mode-btn {
+  flex:1; min-width:0; padding:7px 6px; border-radius:18px;
+  border:none; background:transparent; color:rgba(255,255,255,0.8);
+  font-size:11px; cursor:pointer; white-space:nowrap; text-align:center;
+  transition: all 0.2s; font-family: inherit;
+}
+.mode-btn.active {
+  background:#fff; color:var(--primary); font-weight:600;
+  box-shadow: 0 1px 4px rgba(0,0,0,0.15);
+}
+.mode-desc {
+  font-size:10px; margin-top:6px; opacity:0.7;
+  text-align:center;
+}
+
+/* Tab Navigation */
+.tab-nav {
+  display:flex; overflow-x:auto; background:var(--card);
+  border-bottom:1px solid var(--border);
+  position:sticky; top:130px; z-index:99;
+  -webkit-overflow-scrolling: touch;
+}
+.tab-nav::-webkit-scrollbar { display:none; }
+.tab-btn {
+  flex-shrink:0; padding:12px 14px; border:none; background:none;
+  font-size:13px; color:var(--text-secondary); cursor:pointer;
+  border-bottom:2px solid transparent; transition:all 0.2s;
+  white-space:nowrap; font-family: inherit;
+}
+.tab-btn.active {
+  color:var(--primary); font-weight:600;
+  border-bottom-color:var(--primary);
+}
+
+/* Main Content */
+.main-content { padding:12px 16px 100px; }
+
+/* Cards */
+.card {
+  background:var(--card); border-radius:var(--radius);
+  padding:16px; margin-bottom:12px;
+  box-shadow: var(--shadow);
+}
+.card-header {
+  display:flex; align-items:center; gap:8px;
+  margin-bottom:12px; font-weight:600; font-size:15px;
+}
+.card-header .icon { font-size:20px; }
+
+/* Voice Player */
+.voice-player {
+  background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius:var(--radius); padding:20px;
+  color:#fff; margin-bottom:12px;
+  position:relative; overflow:hidden;
+}
+.voice-player::before {
+  content:''; position:absolute; top:-30px; right:-30px;
+  width:100px; height:100px; border-radius:50%;
+  background:rgba(255,255,255,0.1);
+}
+.voice-player .vp-title {
+  font-size:14px; opacity:0.9; margin-bottom:4px;
+}
+.voice-player .vp-week {
+  font-size:18px; font-weight:700;
+}
+.voice-player .vp-controls {
+  display:flex; align-items:center; gap:12px; margin-top:14px;
+}
+.vp-play-btn {
+  width:44px; height:44px; border-radius:50%; background:#fff;
+  border:none; color:#764ba2; font-size:20px; cursor:pointer;
+  display:flex; align-items:center; justify-content:center;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.vp-progress {
+  flex:1; height:4px; background:rgba(255,255,255,0.3); border-radius:2px;
+  position:relative; overflow:hidden;
+}
+.vp-progress-fill {
+  height:100%; background:#fff; border-radius:2px; transition:width 0.3s;
+  width:0%;
+}
+.vp-time { font-size:11px; opacity:0.8; min-width:35px; }
+
+/* Info cards */
+.info-card {
+  background:var(--primary-light); border-radius:var(--radius-sm);
+  padding:14px; margin-bottom:8px;
+  border-left:3px solid var(--primary);
+}
+.info-card.warning {
+  background:var(--warning-light); border-left-color:var(--warning);
+}
+.info-card.success {
+  background:var(--success-light); border-left-color:var(--success);
+}
+.info-card h3 { font-size:14px; margin-bottom:4px; display:flex; align-items:center; gap:6px; }
+.info-card p { font-size:13px; color:var(--text-secondary); line-height:1.7; }
+
+/* Bar chart */
+.bar-chart { margin:8px 0; }
+.bar-row { display:flex; align-items:center; margin-bottom:10px; }
+.bar-label { width:52px; font-size:12px; color:var(--text-secondary); text-align:right; padding-right:8px; flex-shrink:0; }
+.bar-track { flex:1; height:14px; background:var(--border); border-radius:7px; overflow:hidden; }
+.bar-fill { height:100%; border-radius:7px; transition:width 0.8s ease; }
+.bar-fill.listening { background:linear-gradient(90deg, #4A90D9, #5DADE2); }
+.bar-fill.speaking { background:linear-gradient(90deg, #F5A623, #F8C471); }
+.bar-fill.reading { background:linear-gradient(90deg, #7ED321, #A8E063); }
+.bar-fill.writing { background:linear-gradient(90deg, #E74C3C, #F1948A); }
+.bar-fill.dictation { background:linear-gradient(90deg, #9B59B6, #BB8FCE); }
+
+/* Diagnostic Radar Chart */
+.radar-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 10px 0;
+}
+
+.radar-svg {
+  width: 100%;
+  max-width: 300px;
+  height: auto;
+}
+
+.radar-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  justify-content: center;
+  margin-top: 10px;
+}
+
+.radar-legend-item {
+  font-size: 11px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.radar-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+/* Time distribution */
+.time-dist { display:flex; gap:6px; margin:8px 0; }
+.time-block {
+  flex:1; border-radius:var(--radius-sm); padding:12px 8px;
+  text-align:center; position:relative; overflow:hidden;
+  min-height:60px; display:flex; flex-direction:column;
+  justify-content:flex-end;
+}
+.time-block .tb-label {
+  font-size:11px; color:var(--text); font-weight:500;
+}
+.time-block .tb-bar {
+  width:100%; border-radius:4px; margin-top:4px;
+  transition: height 0.8s ease;
+}
+
+/* Profile card */
+.profile-card {
+  background:linear-gradient(135deg, #fff 0%, #fefefe 100%);
+  border:1px solid var(--border); border-radius:var(--radius);
+  padding:20px; position:relative;
+}
+.profile-section {
+  display:flex; align-items:flex-start; gap:12px;
+  padding:10px 0; border-bottom:1px solid var(--border);
+}
+.profile-section:last-child { border-bottom:none; }
+.profile-icon {
+  width:40px; height:40px; border-radius:50%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px; flex-shrink:0;
+}
+.profile-icon.morning { background:#FFF8EC; }
+.profile-icon.auditory { background:#EBF3FB; }
+.profile-icon.strategy { background:#F0FAE6; }
+.profile-info h4 { font-size:13px; color:var(--text-secondary); margin-bottom:2px; }
+.profile-info p { font-size:14px; font-weight:500; }
+
+.family-tip {
+  background:var(--warm-light); border-radius:var(--radius-sm);
+  padding:12px; margin-top:12px; font-size:13px;
+  display:flex; align-items:flex-start; gap:8px;
+  line-height:1.7;
+}
+.family-tip .icon { font-size:18px; flex-shrink:0; }
+
+/* Weekend Lab */
+.lab-task-card {
+  background:var(--card); border-radius:var(--radius);
+  padding:16px; margin-bottom:12px;
+  border-top:3px solid var(--primary);
+}
+.lab-tag {
+  display:inline-block; padding:3px 10px; border-radius:12px;
+  font-size:11px; font-weight:600;
+}
+.lab-tag.cook { background:#FFE8D6; color:#C0392B; }
+.lab-tag.science { background:#D5F5E3; color:#1E8449; }
+.lab-tag.explore { background:#D6EAF8; color:#2471A3; }
+
+.lab-step {
+  padding:8px 0 8px 24px; position:relative; font-size:13px; line-height:1.7;
+}
+.lab-step::before {
+  content:''; position:absolute; left:8px; top:16px;
+  width:8px; height:8px; border-radius:50%; background:var(--primary);
+}
+.lab-step::after {
+  content:''; position:absolute; left:11px; top:24px;
+  width:2px; height:calc(100% - 8px); background:var(--border);
+}
+.lab-step:last-child::after { display:none; }
+
+.lab-vocab { display:flex; flex-wrap:wrap; gap:6px; margin:8px 0; }
+.lab-vocab span {
+  background:var(--bg); padding:4px 10px; border-radius:12px;
+  font-size:12px; color:var(--text-secondary);
+}
+
+/* Interactive question */
+.interactive-q {
+  background:var(--primary-light); border-radius:var(--radius-sm);
+  padding:12px; margin-top:10px; font-size:13px;
+}
+.interactive-q .q-label { font-weight:600; color:var(--primary); margin-bottom:4px; }
+
+/* Emoji feedback */
+.emoji-feedback {
+  display:flex; align-items:center; gap:8px;
+  padding:10px 12px; background:var(--bg); border-radius:var(--radius-sm);
+  font-size:13px; margin-top:8px;
+}
+.emoji-feedback .emojis { font-size:28px; }
+
+/* Mode switch btn */
+.mode-switch-btn {
+  display:block; width:100%; padding:10px; border-radius:var(--radius-sm);
+  border:1px dashed var(--primary); background:var(--primary-light);
+  color:var(--primary); font-size:13px; cursor:pointer;
+  text-align:center; margin-top:8px; font-family: inherit;
+}
+
+/* Task history */
+.task-history-item {
+  padding:10px 0; border-bottom:1px solid var(--border);
+  font-size:12px; color:var(--text-secondary);
+  display:flex; justify-content:space-between; align-items:center;
+}
+.task-history-item:last-child { border-bottom:none; }
+
+/* Wish Management */
+.wish-item {
+  display:flex; align-items:center; gap:12px;
+  padding:12px; background:var(--bg); border-radius:var(--radius-sm);
+  margin-bottom:8px;
+}
+.wish-icon {
+  width:44px; height:44px; border-radius:var(--radius-sm);
+  display:flex; align-items:center; justify-content:center;
+  font-size:24px; flex-shrink:0;
+}
+.wish-icon.experience { background:#FFF3E0; }
+.wish-icon.privilege { background:#E8EAF6; }
+.wish-icon.material { background:#FCE4EC; }
+.wish-icon.book { background:#E0F2F1; }
+.wish-info { flex:1; min-width:0; }
+.wish-info h4 { font-size:14px; margin-bottom:2px; }
+.wish-info p { font-size:11px; color:var(--text-secondary); }
+.wish-price {
+  font-size:14px; font-weight:700; color:var(--warm);
+  white-space:nowrap;
+}
+.wish-status {
+  font-size:11px; padding:2px 8px; border-radius:10px;
+  white-space:nowrap;
+}
+.wish-status.available { background:var(--success-light); color:#27AE60; }
+.wish-status.exchanged { background:#F0F0F0; color:var(--text-light); }
+.wish-status.cooldown { background:var(--warning-light); color:var(--warning); }
+
+/* Health score */
+.health-score {
+  text-align:center; padding:16px;
+}
+.health-grade {
+  display:inline-block; width:56px; height:56px; border-radius:50%;
+  line-height:56px; font-size:28px; font-weight:800; color:#fff;
+}
+.health-grade.A { background:var(--success); }
+.health-grade.B { background:var(--warning); }
+.health-grade.C { background:var(--danger); }
+.health-detail {
+  display:flex; justify-content:space-around; margin-top:12px;
+  font-size:12px; color:var(--text-secondary);
+}
+.health-detail span { font-weight:600; color:var(--text); }
+
+.health-rules {
+  background:var(--bg); border-radius:var(--radius-sm);
+  padding:12px; font-size:12px; color:var(--text-secondary);
+  margin-top:10px; line-height:1.8;
+}
+
+/* Exchange request */
+.exchange-request {
+  display:flex; align-items:center; gap:12px;
+  padding:12px; border:1px solid var(--border);
+  border-radius:var(--radius-sm); margin-bottom:8px;
+}
+.exchange-request .req-info { flex:1; }
+.exchange-request .req-name { font-size:14px; font-weight:500; }
+.exchange-request .req-detail { font-size:11px; color:var(--text-secondary); }
+.req-actions { display:flex; gap:6px; }
+.btn-approve, .btn-decline {
+  padding:6px 14px; border-radius:16px; border:none;
+  font-size:12px; cursor:pointer; font-family: inherit; font-weight:500;
+}
+.btn-approve { background:var(--success); color:#fff; }
+.btn-decline { background:var(--bg); color:var(--text-secondary); border:1px solid var(--border); }
+
+/* Add wish form */
+.form-group { margin-bottom:10px; }
+.form-group label {
+  display:block; font-size:12px; color:var(--text-secondary); margin-bottom:4px;
+}
+.form-group input, .form-group select, .form-group textarea {
+  width:100%; padding:10px; border:1px solid var(--border);
+  border-radius:var(--radius-sm); font-size:13px;
+  background:var(--bg); font-family: inherit;
+}
+.form-group textarea { resize:vertical; min-height:60px; }
+.btn-add-wish {
+  width:100%; padding:12px; border-radius:var(--radius-sm);
+  border:none; background:var(--primary); color:#fff;
+  font-size:14px; font-weight:600; cursor:pointer;
+  font-family: inherit;
+}
+.btn-danger {
+  background:transparent; border:1px solid var(--danger); color:var(--danger);
+  padding:4px 10px; border-radius:12px; font-size:11px; cursor:pointer;
+  font-family: inherit;
+}
+
+/* Alert Center */
+.alert-card {
+  border-radius:var(--radius); padding:16px; margin-bottom:10px;
+  border-left:4px solid;
+}
+.alert-card.yellow {
+  background:#FFFEF5; border-left-color:var(--warning);
+}
+.alert-card.orange {
+  background:#FFF8F0; border-left-color:#E67E22;
+}
+.alert-card.red {
+  background:#FFF5F5; border-left-color:var(--danger);
+}
+.alert-level {
+  font-size:13px; font-weight:600; margin-bottom:6px;
+}
+.alert-text { font-size:13px; line-height:1.7; color:var(--text); }
+.alert-actions {
+  margin-top:10px; font-size:12px; color:var(--primary);
+  font-weight:500;
+}
+.alert-time { font-size:11px; color:var(--text-light); margin-top:4px; }
+
+.alert-history-item {
+  padding:8px 0; border-bottom:1px solid var(--border);
+  font-size:12px; color:var(--text-secondary);
+  display:flex; justify-content:space-between;
+}
+
+/* Achievement */
+.achievement-poster {
+  background:linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  border-radius:var(--radius); padding:24px;
+  color:#fff; text-align:center; position:relative;
+  overflow:hidden;
+}
+.achievement-poster::after {
+  content:''; position:absolute; bottom:-40px; right:-40px;
+  width:120px; height:120px; border-radius:50%;
+  background:rgba(255,255,255,0.1);
+}
+.poster-month {
+  font-size:14px; opacity:0.85; margin-bottom:4px;
+}
+.poster-child {
+  font-size:22px; font-weight:700; margin-bottom:8px;
+}
+.poster-stats {
+  display:flex; justify-content:center; gap:24px; margin:14px 0;
+  position:relative; z-index:1;
+}
+.poster-stat {
+  text-align:center;
+}
+.poster-stat .num {
+  font-size:24px; font-weight:800;
+}
+.poster-stat .lbl {
+  font-size:11px; opacity:0.8;
+}
+.poster-actions {
+  display:flex; gap:8px; justify-content:center; position:relative; z-index:1;
+}
+.poster-actions button {
+  padding:8px 18px; border-radius:18px; border:1px solid rgba(255,255,255,0.4);
+  background:rgba(255,255,255,0.15); color:#fff;
+  font-size:12px; cursor:pointer; font-family: inherit;
+}
+
+/* Badge */
+.badge-grid {
+  display:grid; grid-template-columns:repeat(4,1fr); gap:8px;
+}
+.badge-item {
+  text-align:center; padding:8px 4px;
+  background:var(--bg); border-radius:var(--radius-sm);
+}
+.badge-item .badge-img {
+  font-size:32px; margin-bottom:4px;
+}
+.badge-item .badge-name {
+  font-size:10px; color:var(--text-secondary);
+}
+.badge-item.locked { opacity:0.4; }
+
+/* Gallery */
+.gallery-grid {
+  display:grid; grid-template-columns:repeat(3,1fr); gap:8px;
+}
+.gallery-item {
+  border-radius:var(--radius-sm); overflow:hidden;
+  aspect-ratio:3/4; position:relative;
+}
+.gallery-item .gi-inner {
+  width:100%; height:100%;
+  display:flex; align-items:center; justify-content:center;
+  font-size:28px; color:#fff;
+}
+.gallery-item:nth-child(1) .gi-inner { background:linear-gradient(135deg, #f093fb, #f5576c); }
+.gallery-item:nth-child(2) .gi-inner { background:linear-gradient(135deg, #4facfe, #00f2fe); }
+.gallery-item:nth-child(3) .gi-inner { background:linear-gradient(135deg, #43e97b, #38f9d7); }
+.gallery-item:nth-child(4) .gi-inner { background:linear-gradient(135deg, #fa709a, #fee140); }
+.gallery-item:nth-child(5) .gi-inner { background:linear-gradient(135deg, #a18cd1, #fbc2eb); }
+.gallery-item:nth-child(6) .gi-inner { background:linear-gradient(135deg, #fccb90, #d57eeb); }
+
+/* Repair log */
+.repair-log-item {
+  padding:8px 10px; background:var(--bg); border-radius:var(--radius-sm);
+  font-size:12px; color:var(--text-secondary); margin-bottom:6px;
+  display:flex; justify-content:space-between; align-items:center;
+}
+.repair-log-item .rl-type {
+  font-size:11px; padding:1px 8px; border-radius:8px;
+  background:var(--success-light); color:#27AE60;
+}
+
+/* Section title */
+.section-title {
+  font-size:13px; font-weight:600; color:var(--text);
+  margin-bottom:8px; display:flex; align-items:center; gap:6px;
+}
+
+/* Empty state */
+.empty-state {
+  text-align:center; padding:32px 16px;
+  color:var(--text-light); font-size:13px;
+}
+.empty-state .icon { font-size:40px; margin-bottom:8px; }
+
+/* Cooling period marker */
+.sun-marker {
+  display:inline-block; color:var(--warm); margin-left:4px;
+  font-size:14px;
+}
+.cooldown-info {
+  font-size:11px; color:var(--warning); margin-top:2px;
+}
+
+/* Optimization suggestion */
+.optimize-suggestion {
+  background:var(--warning-light); border-radius:var(--radius-sm);
+  padding:10px 12px; font-size:12px; margin-top:8px;
+  line-height:1.7;
+}
+
+/* Animations */
+@keyframes fadeIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.tab-content { display:none; animation:fadeIn 0.3s ease; }
+.tab-content.active { display:block; }
+
+/* Toast */
+.toast {
+  position:fixed; top:20px; left:50%; transform:translateX(-50%);
+  background:var(--text); color:#fff; padding:10px 20px;
+  border-radius:20px; font-size:13px; z-index:999;
+  opacity:0; transition:opacity 0.3s;
+  pointer-events:none;
+}
+.toast.show { opacity:1; }
+
+/* Responsive text */
+@media (max-width:360px) {
+  .tab-btn { padding:10px 10px; font-size:12px; }
+  .mode-btn { font-size:10px; padding:6px 4px; }
+}
+</style>
+</head>
+<body>
+
+<div class="app-container">
+  <!-- Header -->
+  <div class="header">
+    <div class="header-title">
+      <span class="icon">🛡️</span> 家长监护中心
+      <button class="print-btn" onclick="printReport()" style="margin-left:auto;font-size:11px;padding:4px 10px;background:rgba(255,255,255,0.2);color:#fff;border:1px solid rgba(255,255,255,0.3);border-radius:14px;cursor:pointer;font-family:inherit;">🖨️ 打印报告</button>
+    </div>
+    <div class="header-subtitle">上海四年级优等生英语超前进阶学习系统</div>
+    <div class="mode-selector" id="modeSelector">
+      <button class="mode-btn" data-mode="silent" onclick="switchMode('silent')">🤫 静默守护</button>
+      <button class="mode-btn active" data-mode="warm" onclick="switchMode('warm')">🏠 温馨互动</button>
+      <button class="mode-btn" data-mode="deep" onclick="switchMode('deep')">🚀 深度探索</button>
+      <button class="mode-btn" data-mode="settings" onclick="switchMode('settings')">🔐 账户设置</button>
+    </div>
+    <div class="mode-desc" id="modeDesc">语音周报 + 周末实验室 · 预计 15-20 分钟/周</div>
+  </div>
+
+  <!-- Tab Navigation -->
+  <div class="tab-nav" id="tabNav">
+    <button class="tab-btn active" data-tab="report" onclick="switchTab('report')">📊 学情简报</button>
+    <button class="tab-btn" data-tab="profile" onclick="switchTab('profile')">🎯 学习者画像</button>
+    <button class="tab-btn" data-tab="lab" onclick="switchTab('lab')">🔬 周末实验室</button>
+    <button class="tab-btn" data-tab="wish" onclick="switchTab('wish')">⭐ 心愿管理</button>
+    <button class="tab-btn" data-tab="alert" onclick="switchTab('alert')">🔔 预警中心</button>
+    <button class="tab-btn" data-tab="achievement" onclick="switchTab('achievement')">🏆 成果管理</button>
+  </div>
+
+  <!-- Main Content -->
+  <div class="main-content">
+
+    <!-- Tab 1: 学情简报 -->
+    <div class="tab-content active" id="tab-report">
+      <!-- Voice Report Card -->
+      <div class="voice-player" id="voicePlayer">
+        <div class="vp-title">📢 本周语音周报</div>
+        <div class="vp-week">第 24 周 · 2026年6月8日 - 6月14日</div>
+        <div class="vp-controls">
+          <button class="vp-play-btn" id="vpPlayBtn" onclick="toggleVoice()">▶️</button>
+          <div class="vp-progress">
+            <div class="vp-progress-fill" id="vpProgress"></div>
+          </div>
+          <div class="vp-time" id="vpTime">2:38</div>
+        </div>
+        <div style="font-size:11px;margin-top:10px;opacity:0.7;" id="vpStatus">点击播放收听本周语音报告</div>
+        <div class="vp-voice-selector" style="margin-top:8px;display:flex;align-items:center;gap:6px;font-size:11px;">
+          <span>🎤 语音:</span>
+          <select id="vpVoiceSelect" onchange="changeVoice()" style="padding:3px 8px;border-radius:10px;border:none;background:rgba(255,255,255,0.2);color:#fff;font-size:11px;font-family:inherit;cursor:pointer;outline:none;">
+            <option value="zh-CN">中文女声</option>
+            <option value="en-US">English (US)</option>
+            <option value="en-GB">English (UK)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Learning Highlights -->
+      <div class="card">
+        <div class="card-header"><span class="icon">🌟</span> 本周学习亮点</div>
+        <p style="font-size:13px;line-height:1.8;color:var(--text-secondary);">
+          宝贝本周在<strong style="color:var(--text);">「The Solar System」</strong>主题单元中表现出浓厚的探索兴趣。
+          在周末实验室中主动用英语介绍了太阳系八大行星，并自主查阅了NASA Kids网站上的英文资料。
+          语音模仿能力明显提升，课内朗读被老师选为班级示范音频。
+        </p>
+      </div>
+
+      <!-- Core Progress -->
+      <div class="card">
+        <div class="card-header"><span class="icon">📈</span> 核心进步</div>
+        <div class="info-card">
+          <h3>🗣️ 口语表达</h3>
+          <p>从简单句过渡到复合句，开始使用"because", "although", "in my opinion"等连接词，表达逻辑性显著增强。</p>
+        </div>
+        <div class="info-card">
+          <h3>📖 阅读耐力</h3>
+          <p>连续阅读时长从12分钟提升至18分钟，能自主完成200词左右的英文短文阅读并回答理解题。</p>
+        </div>
+      </div>
+
+      <!-- Key Reminder -->
+      <div class="card">
+        <div class="card-header"><span class="icon">💡</span> 1个关键提醒</div>
+        <div class="info-card warning">
+          <h3>⚠️ 听写准确率波动</h3>
+          <p>本周四和周五的单词听写状态略有下降，可能与周三晚睡有关。<strong>建议周末适当补充睡眠</strong>，周一观察恢复情况。如连续3天未恢复，系统将发出黄色提醒。</p>
+        </div>
+      </div>
+
+      <!-- Reward Suggestion -->
+      <div class="card">
+        <div class="card-header"><span class="icon">🎁</span> 1条奖励建议</div>
+        <div class="info-card success">
+          <h3>👍 建议奖励</h3>
+          <p>鉴于本周阅读耐力有明显突破，建议给予一次<strong>「自主选书权」</strong>奖励（体验类，约50学习币），强化阅读内驱力。</p>
+        </div>
+      </div>
+
+      <!-- Learning Time Distribution -->
+      <div class="card">
+        <div class="card-header"><span class="icon">⏰</span> 本周学习时间分布</div>
+        <div class="time-dist">
+          <div class="time-block" style="background:#EBF3FB;">
+            <div style="font-size:11px;">🌅 早晨</div>
+            <div class="tb-bar" style="height:24px;background:#4A90D9;"></div>
+          </div>
+          <div class="time-block" style="background:#FFF8EC;">
+            <div style="font-size:11px;">☀️ 下午</div>
+            <div class="tb-bar" style="height:48px;background:#F5A623;"></div>
+          </div>
+          <div class="time-block" style="background:#F0FAE6;">
+            <div style="font-size:11px;">🌙 晚间</div>
+            <div class="tb-bar" style="height:36px;background:#7ED321;"></div>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--text-light);margin-top:4px;">注：柱子高度仅为视觉比例示意，不显示具体数值</p>
+      </div>
+
+      <!-- Module Completion -->
+      <div class="card">
+        <div class="card-header"><span class="icon">📋</span> 本周模块完成情况</div>
+        <div class="bar-chart">
+          <div class="bar-row">
+            <span class="bar-label">听力</span>
+            <div class="bar-track"><div class="bar-fill listening" style="width:85%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">口语</span>
+            <div class="bar-track"><div class="bar-fill speaking" style="width:72%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">阅读</span>
+            <div class="bar-track"><div class="bar-fill reading" style="width:78%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">写作</span>
+            <div class="bar-track"><div class="bar-fill writing" style="width:60%;"></div></div>
+          </div>
+          <div class="bar-row">
+            <span class="bar-label">听写</span>
+            <div class="bar-track"><div class="bar-fill dictation" style="width:55%;"></div></div>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--text-light);">颜色条长度仅表示相对完成度，不显示百分比数值</p>
+      </div>
+
+      <!-- Diagnostic Radar Chart -->
+      <div class="card">
+        <div class="card-header"><span class="icon">🎯</span> 五维能力诊断雷达图</div>
+        <div class="radar-container" id="parentRadarContainer">
+          <svg viewBox="0 0 300 300" class="radar-svg" id="parentRadarSvg">
+            <!-- 背景网格 -->
+            <polygon points="150,30 264,114 222,246 78,246 36,114" fill="none" stroke="#E0E0E0" stroke-width="1"/>
+            <polygon points="150,62 241,128 210,225 90,225 59,128" fill="none" stroke="#E0E0E0" stroke-width="1"/>
+            <polygon points="150,94 218,142 198,204 102,204 82,142" fill="none" stroke="#E0E0E0" stroke-width="1"/>
+            <polygon points="150,126 195,158 186,183 114,183 105,158" fill="none" stroke="#E0E0E0" stroke-width="1"/>
+            <!-- 轴线 -->
+            <line x1="150" y1="150" x2="150" y2="30" stroke="#E0E0E0" stroke-width="1"/>
+            <line x1="150" y1="150" x2="264" y2="114" stroke="#E0E0E0" stroke-width="1"/>
+            <line x1="150" y1="150" x2="222" y2="246" stroke="#E0E0E0" stroke-width="1"/>
+            <line x1="150" y1="150" x2="78" y2="246" stroke="#E0E0E0" stroke-width="1"/>
+            <line x1="150" y1="150" x2="36" y2="114" stroke="#E0E0E0" stroke-width="1"/>
+            <!-- 数据多边形 -->
+            <polygon id="parentRadarData" points="150,150 150,150 150,150 150,150 150,150" fill="rgba(74,144,217,0.2)" stroke="#4A90D9" stroke-width="2"/>
+            <!-- 标签 -->
+            <text x="150" y="20" text-anchor="middle" font-size="11" fill="#2C3E50" font-weight="600">听力</text>
+            <text x="278" y="118" text-anchor="start" font-size="11" fill="#2C3E50" font-weight="600">口语</text>
+            <text x="228" y="264" text-anchor="middle" font-size="11" fill="#2C3E50" font-weight="600">阅读</text>
+            <text x="72" y="264" text-anchor="middle" font-size="11" fill="#2C3E50" font-weight="600">写作</text>
+            <text x="10" y="118" text-anchor="end" font-size="11" fill="#2C3E50" font-weight="600">默写</text>
+          </svg>
+          <div class="radar-legend" id="parentRadarLegend">
+            <div class="radar-legend-item"><span class="radar-dot" style="background:#4A90D9"></span> 听力: <span id="radarVal1">--</span></div>
+            <div class="radar-legend-item"><span class="radar-dot" style="background:#F5A623"></span> 口语: <span id="radarVal2">--</span></div>
+            <div class="radar-legend-item"><span class="radar-dot" style="background:#7ED321"></span> 阅读: <span id="radarVal3">--</span></div>
+            <div class="radar-legend-item"><span class="radar-dot" style="background:#E91E63"></span> 写作: <span id="radarVal4">--</span></div>
+            <div class="radar-legend-item"><span class="radar-dot" style="background:#9C27B0"></span> 默写: <span id="radarVal5">--</span></div>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--text-light);margin-top:4px;">数据来源：学生学习端诊断引擎，每周更新</p>
+      </div>
+    </div>
+
+    <!-- Tab 2: 学习者画像 -->
+    <div class="tab-content" id="tab-profile">
+      <div class="card">
+        <div class="card-header"><span class="icon">🎯</span> 学习者画像 · 2026年6月更新</div>
+        <p style="font-size:12px;color:var(--text-light);margin-bottom:12px;">基于近30天学习数据自动生成，每月1日更新</p>
+
+        <div class="profile-section">
+          <div class="profile-icon morning">🌅</div>
+          <div class="profile-info">
+            <h4>效率时段</h4>
+            <p>下午 15:00-17:00 · 晚间 19:30-20:30</p>
+            <p style="font-size:12px;color:var(--text-secondary);">下午段专注力最高，适合安排需要深度思考的阅读和写作任务</p>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-icon auditory">👂</div>
+          <div class="profile-info">
+            <h4>输入偏好</h4>
+            <p>混合型（听觉+视觉均衡）</p>
+            <p style="font-size:12px;color:var(--text-secondary);">听力和阅读吸收效率接近，适合多模态输入。音频材料配合图文效果最佳</p>
+          </div>
+        </div>
+
+        <div class="profile-section">
+          <div class="profile-icon strategy">🧠</div>
+          <div class="profile-info">
+            <h4>策略特点</h4>
+            <p>探究型学习者 · 喜欢"先猜后查"</p>
+            <p style="font-size:12px;color:var(--text-secondary);">遇到生词倾向根据上下文猜测，随后验证。善于利用图画和标题预测内容。在结构化任务中表现稳定，开放式任务偶有犹豫。</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Family Collaboration Suggestions -->
+      <div class="card">
+        <div class="card-header"><span class="icon">🤝</span> 家庭协作建议</div>
+        <div class="family-tip">
+          <span class="icon">💬</span>
+          <div>
+            <strong>建议一：</strong>晚饭时可以问问宝贝"今天英语课上学了什么好玩的东西？"，而不是"今天学了几个单词？"。多聊聊内容本身，少问数量，宝贝会更愿意分享。
+          </div>
+        </div>
+        <div class="family-tip">
+          <span class="icon">📚</span>
+          <div>
+            <strong>建议二：</strong>如果宝贝在阅读时遇到不认识的词，不妨先让他猜一猜，而不是直接告诉他。等他猜完再一起查字典验证，这样记忆更深刻，也更有成就感。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 3: 周末实验室 -->
+    <div class="tab-content" id="tab-lab">
+      <!-- Current Weekend Task -->
+      <div class="card">
+        <div class="card-header">
+          <span class="icon">🔬</span> 本周实验任务
+          <span class="lab-tag cook">🍳 烹饪实验</span>
+        </div>
+
+        <h4 style="font-size:16px;margin-bottom:8px;">Make a Rainbow Fruit Salad 🌈</h4>
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">制作彩虹水果沙拉，边做边用英语描述颜色、形状和味道</p>
+
+        <div class="section-title">📝 实验步骤（English Steps）</div>
+        <div class="lab-step"><strong>Step 1:</strong> Wash all the fruits carefully. Can you name the fruits in English? 🍓🍊🍌🥝🫐</div>
+        <div class="lab-step"><strong>Step 2:</strong> Peel and cut the fruits into small pieces. Say the colors out loud: "This is red. This is orange. This is yellow."</div>
+        <div class="lab-step"><strong>Step 3:</strong> Arrange the fruits in a rainbow pattern on a big plate. Red, orange, yellow, green, purple!</div>
+        <div class="lab-step"><strong>Step 4:</strong> Describe your rainbow salad to your family: "My rainbow salad has strawberries, oranges, bananas, kiwi, and blueberries!"</div>
+
+        <div class="section-title" style="margin-top:12px;">🔑 核心词汇</div>
+        <div class="lab-vocab">
+          <span>strawberry</span><span>orange</span><span>banana</span>
+          <span>kiwi</span><span>blueberry</span><span>rainbow</span>
+          <span>peel</span><span>arrange</span><span>pattern</span>
+        </div>
+
+        <div class="interactive-q">
+          <div class="q-label">💭 实验后思考题</div>
+          <p>Which fruit in your rainbow salad is your favorite? Can you describe it using three English words?</p>
+          <p style="margin-top:4px;font-size:12px;color:var(--text-secondary);">（Sparky会在实验后引导宝贝用英语回答）</p>
+        </div>
+
+        <button class="mode-switch-btn" onclick="showToast('已切换到独立完成模式，Sparky将全程引导')">
+          🔄 切换至「独立完成模式」让孩子自己动手
+        </button>
+      </div>
+
+      <!-- Child's Feedback -->
+      <div class="card">
+        <div class="card-header"><span class="icon">😊</span> 上次任务反馈（匿名表情）</div>
+        <div style="display:flex;justify-content:space-around;align-items:center;padding:12px 0;">
+          <div style="text-align:center;">
+            <div style="font-size:40px;">😄</div>
+            <div style="font-size:11px;color:var(--text-secondary);">有趣程度</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:40px;">💪</div>
+            <div style="font-size:11px;color:var(--text-secondary);">难度感知</div>
+          </div>
+          <div style="text-align:center;">
+            <div style="font-size:40px;">🤩</div>
+            <div style="font-size:11px;color:var(--text-secondary);">还想再来</div>
+          </div>
+        </div>
+        <p style="font-size:12px;color:var(--text-light);text-align:center;">上次任务：Plant a Bean Sprout 🌱 种植豆芽观察实验</p>
+      </div>
+
+      <!-- Task History -->
+      <div class="card">
+        <div class="card-header"><span class="icon">📜</span> 实验历史</div>
+        <div class="task-history-item">
+          <span>🌱 Plant a Bean Sprout · 种植观察</span>
+          <span class="lab-tag science">科学实验</span>
+        </div>
+        <div class="task-history-item">
+          <span>🗺️ Neighborhood Treasure Hunt · 社区寻宝</span>
+          <span class="lab-tag explore">城市探索</span>
+        </div>
+        <div class="task-history-item">
+          <span>🧪 Magic Milk Experiment · 牛奶魔法</span>
+          <span class="lab-tag science">科学实验</span>
+        </div>
+        <div class="task-history-item">
+          <span>🥪 Make Your Own Sandwich · 自制三明治</span>
+          <span class="lab-tag cook">烹饪实验</span>
+        </div>
+        <div class="task-history-item">
+          <span>🌍 Map Your Room in English · 房间地图</span>
+          <span class="lab-tag explore">城市探索</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 4: 心愿管理 -->
+    <div class="tab-content" id="tab-wish">
+      <!-- Motivation Health Score -->
+      <div class="card">
+        <div class="card-header"><span class="icon">💖</span> 动机健康度</div>
+        <div class="health-score">
+          <div class="health-grade B">B</div>
+          <p style="font-size:12px;color:var(--text-secondary);margin-top:6px;">总体健康，稍有优化空间</p>
+        </div>
+        <div class="health-detail">
+          <div>30天实物奖励占比<br><span>42%</span></div>
+          <div>体验/成长奖励<br><span>58%</span></div>
+          <div>自主兑换频次<br><span>3次</span></div>
+        </div>
+        <div style="font-size:12px;color:var(--text-secondary);margin-top:10px;line-height:1.7;">
+          💡 实物奖励占比略高，建议适当增加体验类奖励引导，有助于培养内在学习动机。
+        </div>
+
+        <!-- Auto Cooling Rules -->
+        <div class="health-rules">
+          <strong>🕐 自动冷却期规则：</strong><br>
+          · 实物类奖励兑换后冷却 7 天<br>
+          · 特权类奖励兑换后冷却 14 天<br>
+          · 体验类奖励无冷却期 <span class="sun-marker">☀️</span> 小太阳标记<br>
+          · 书籍类奖励兑换后冷却 3 天
+        </div>
+      </div>
+
+      <!-- Exchange Request Inbox -->
+      <div class="card">
+        <div class="card-header">
+          <span class="icon">📬</span> 兑换请求收件箱
+          <span style="font-size:12px;background:var(--danger);color:#fff;padding:1px 7px;border-radius:10px;margin-left:auto;">1条待处理</span>
+        </div>
+
+        <div class="exchange-request">
+          <div style="font-size:32px;">🎮</div>
+          <div class="req-info">
+            <div class="req-name">30分钟游戏时间</div>
+            <div class="req-detail">特权类 · 80学习币 · 2026年6月14日 19:32 发起</div>
+            <div class="cooldown-info">⚠️ 上次兑换同类奖励：6月7日（冷却期未满，剩余1天）</div>
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;justify-content:flex-end;">
+          <button class="btn-decline" onclick="showToast('已拒绝该请求')">暂缓</button>
+          <button class="btn-approve" onclick="showToast('已批准兑换请求')">批准</button>
+        </div>
+        <p style="font-size:11px;color:var(--text-light);margin-top:8px;">💡 提示：此请求冷却期未满，建议暂缓至明天再批准</p>
+      </div>
+
+      <!-- Current Wish List -->
+      <div class="card">
+        <div class="card-header"><span class="icon">⭐</span> 心愿清单</div>
+
+        <div class="wish-item">
+          <div class="wish-icon experience">🎢</div>
+          <div class="wish-info">
+            <h4>周末去迪士尼 <span class="sun-marker">☀️</span></h4>
+            <p>体验类 · 和爸爸妈妈一起去迪士尼乐园玩一天</p>
+          </div>
+          <div>
+            <div class="wish-price">300🪙</div>
+            <div class="wish-status available" style="margin-top:4px;">可兑换</div>
+          </div>
+        </div>
+
+        <div class="wish-item">
+          <div class="wish-icon book">📖</div>
+          <div class="wish-info">
+            <h4>Harry Potter 原版书</h4>
+            <p>书籍类 · Harry Potter and the Philosopher's Stone 英文原版</p>
+          </div>
+          <div>
+            <div class="wish-price">120🪙</div>
+            <div class="wish-status available" style="margin-top:4px;">可兑换</div>
+          </div>
+        </div>
+
+        <div class="wish-item">
+          <div class="wish-icon material">🧸</div>
+          <div class="wish-info">
+            <h4>Jellycat 邦尼兔</h4>
+            <p>实物类 · 中号奶油色邦尼兔毛绒玩具</p>
+          </div>
+          <div>
+            <div class="wish-price">150🪙</div>
+            <div class="wish-status cooldown" style="margin-top:4px;">冷却中</div>
+          </div>
+        </div>
+
+        <div class="wish-item" style="opacity:0.6;">
+          <div class="wish-icon privilege">🎮</div>
+          <div class="wish-info">
+            <h4>30分钟游戏时间</h4>
+            <p>特权类 · 周末额外30分钟Switch游戏时间</p>
+          </div>
+          <div>
+            <div class="wish-price">80🪙</div>
+            <div class="wish-status exchanged" style="margin-top:4px;">已兑换</div>
+          </div>
+        </div>
+
+        <div class="wish-item" style="opacity:0.6;">
+          <div class="wish-icon experience">🎨</div>
+          <div class="wish-info">
+            <h4>亲子陶艺课 <span class="sun-marker">☀️</span></h4>
+            <p>体验类 · 一起参加陶艺手工课</p>
+          </div>
+          <div>
+            <div class="wish-price">200🪙</div>
+            <div class="wish-status exchanged" style="margin-top:4px;">已兑换</div>
+          </div>
+        </div>
+
+        <div style="display:flex;gap:6px;margin-top:8px;">
+          <button class="btn-danger" onclick="deleteWish(this)">🗑️ 删除</button>
+          <button class="btn-danger" onclick="editWish()">✏️ 编辑</button>
+        </div>
+      </div>
+
+      <!-- Add New Reward -->
+      <div class="card" id="addWishCard" style="display:none;">
+        <div class="card-header"><span class="icon">➕</span> 添加心愿奖励</div>
+        <div class="form-group">
+          <label>奖励名称</label>
+          <input type="text" id="wishName" placeholder="例如：周末去动物园">
+        </div>
+        <div class="form-group">
+          <label>描述</label>
+          <textarea id="wishDesc" placeholder="简短描述这个奖励…"></textarea>
+        </div>
+        <div class="form-group">
+          <label>学习币价格</label>
+          <input type="number" id="wishPrice" placeholder="50" min="10" max="500">
+        </div>
+        <div class="form-group">
+          <label>类别</label>
+          <select id="wishCategory">
+            <option value="experience">体验类（无冷却）</option>
+            <option value="privilege">特权类（14天冷却）</option>
+            <option value="material">实物类（7天冷却）</option>
+            <option value="book">书籍类（3天冷却）</option>
+          </select>
+        </div>
+        <button class="btn-add-wish" onclick="addWish()">确认添加</button>
+        <button style="width:100%;padding:8px;border:none;background:transparent;color:var(--text-secondary);margin-top:6px;cursor:pointer;font-family:inherit;font-size:13px;" onclick="document.getElementById('addWishCard').style.display='none'">取消</button>
+      </div>
+
+      <button class="mode-switch-btn" onclick="document.getElementById('addWishCard').style.display='block';this.style.display='none';" id="showAddWishBtn">
+        ➕ 添加新心愿奖励
+      </button>
+    </div>
+
+    <!-- Tab 5: 预警中心 -->
+    <div class="tab-content" id="tab-alert">
+      <!-- Current Alerts -->
+      <div class="section-title">📌 当前预警</div>
+
+      <!-- Dynamic Alerts (auto-evaluated) -->
+      <div id="dynamicAlerts"></div>
+
+      <!-- Yellow Alert -->
+      <div class="alert-card yellow">
+        <div class="alert-level">🟡 黄色提醒 · 需要关注</div>
+        <div class="alert-text">
+          <strong>连续2天学习状态下降</strong><br>
+          6月13日（周四）和6月14日（周五）的听写准确率和主动学习时长均出现下降。
+          可能与睡眠不足有关，建议本周末保证充足休息，周一观察是否恢复。
+        </div>
+        <div class="alert-actions">📋 行动建议：关注孩子睡眠质量，睡前减少屏幕时间</div>
+        <div class="alert-time">触发时间：2026年6月14日 21:00</div>
+      </div>
+
+      <!-- Orange Alert -->
+      <div class="alert-card orange">
+        <div class="alert-level">🟠 橙色建议 · 建议行动</div>
+        <div class="alert-text">
+          <strong>知识点「不规则动词过去式」反复未打磨</strong><br>
+          在最近4次练习中，以下单词持续出错：go→went, buy→bought, think→thought。
+          系统已自动标记为"顽固知识点"，建议家长在周末实验室中配合相关主题任务进行趣味巩固。
+        </div>
+        <div class="alert-actions">
+          📋 具体步骤：<br>
+          ① 周末安排一次「过去式卡片配对游戏」<br>
+          ② 在晚餐时让宝贝用过去式讲一件今天发生的事<br>
+          ③ 系统已推送专属动画讲解视频到学习端
+        </div>
+        <div class="alert-time">触发时间：2026年6月13日 18:30</div>
+      </div>
+
+      <!-- Red Alert (example, currently not active but showing the format) -->
+      <div style="font-size:12px;color:var(--text-lighter);padding:8px;text-align:center;margin:8px 0;">
+        ✅ 当前无 🔴 红色介入级别预警（持续下降超过5天或出现系统性回避行为时触发）
+      </div>
+
+      <!-- Alert History -->
+      <div class="card">
+        <div class="card-header"><span class="icon">📋</span> 历史预警记录</div>
+        <div class="alert-history-item">
+          <span>🟡 连续2天状态下降</span>
+          <span>6月14日</span>
+        </div>
+        <div class="alert-history-item">
+          <span>🟠 不规则动词反复未打磨</span>
+          <span>6月13日</span>
+        </div>
+        <div class="alert-history-item">
+          <span>🟡 口语任务完成率下降</span>
+          <span>6月7日</span>
+        </div>
+        <div class="alert-history-item">
+          <span>🔴 连续5天回避写作任务</span>
+          <span>5月28日 · 已解决</span>
+        </div>
+        <div class="alert-history-item">
+          <span>🟠 听力材料重复跳过</span>
+          <span>5月20日 · 已解决</span>
+        </div>
+        <div class="alert-history-item">
+          <span>🟡 学习时长骤降</span>
+          <span>5月15日 · 已解决</span>
+        </div>
+      </div>
+
+      <!-- Red Alert Intervention Plan Example -->
+      <div class="card" style="border:1px solid var(--danger);">
+        <div class="card-header" style="color:var(--danger);"><span class="icon">🚨</span> 红色介入示例（供参考）</div>
+        <div class="alert-card red" style="margin:0;">
+          <div class="alert-level">🔴 红色介入 · 持续下降</div>
+          <div class="alert-text">
+            <strong>写作模块系统性回避</strong><br>
+            当孩子连续5天以上回避某一模块时，系统触发红色介入。
+          </div>
+          <div class="alert-actions">
+            📋 干预方案：<br>
+            ① 暂停该模块的强制性要求，转为游戏化引导<br>
+            ② 家长与孩子进行一次无压力的"聊天式复盘"："最近写作是不是有点难？我们一起看看怎么让它变好玩？"<br>
+            ③ 降低难度起点，从"写一句话日记"开始重建信心<br>
+            ④ 配合Sparky的鼓励动画和"小步成就感"设计
+          </div>
+          <div class="alert-actions" style="color:var(--danger);">
+            🗣️ 唤醒建议：避免批评和施压。这个年龄段的孩子出现模块回避通常是因为遇到了认知上的"坎"，而不是态度问题。用好奇心代替追问，用陪伴代替监督。
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 6: 成果管理 -->
+    <div class="tab-content" id="tab-achievement">
+      <!-- Monthly Poster -->
+      <div class="card">
+        <div class="card-header"><span class="icon">🏆</span> 6月学习成果海报</div>
+        <div class="achievement-poster">
+          <div class="poster-month">2026年6月 · 月度学习报告</div>
+          <div class="poster-child">⭐ 小明的英语进阶之旅 ⭐</div>
+          <div class="poster-stats">
+            <div class="poster-stat">
+              <div class="num">22</div>
+              <div class="lbl">学习天数</div>
+            </div>
+            <div class="poster-stat">
+              <div class="num">5</div>
+              <div class="lbl">周末实验</div>
+            </div>
+            <div class="poster-stat">
+              <div class="num">3</div>
+              <div class="lbl">心愿达成</div>
+            </div>
+          </div>
+          <div style="font-size:13px;opacity:0.9;position:relative;z-index:1;line-height:1.8;">
+            🗣️ 口语进步显著 · 📖 阅读耐力突破<br>
+            🎯 坚持每天学习 · 🌟 自主探索能力提升
+          </div>
+          <div class="poster-actions" style="margin-top:16px;">
+            <button onclick="showToast('海报已保存到相册')">💾 保存图片</button>
+            <button onclick="showToast('已复制分享链接')">🔗 分享</button>
+          </div>
+        </div>
+        <p style="font-size:11px;color:var(--text-light);margin-top:8px;">每月1日自动生成，可保存分享至朋友圈或家庭群</p>
+      </div>
+
+      <!-- Wish Come True Posters -->
+      <div class="card">
+        <div class="card-header"><span class="icon">🎉</span> 心愿达成纪念海报</div>
+        <div class="gallery-grid">
+          <div class="gallery-item">
+            <div class="gi-inner">🎨<br><span style="font-size:10px;">陶艺课</span></div>
+          </div>
+          <div class="gallery-item">
+            <div class="gi-inner">📚<br><span style="font-size:10px;">原版书</span></div>
+          </div>
+          <div class="gallery-item">
+            <div class="gi-inner">🎮<br><span style="font-size:10px;">游戏时间</span></div>
+          </div>
+          <div class="gallery-item">
+            <div class="gi-inner">🍦<br><span style="font-size:10px;">冰淇淋日</span></div>
+          </div>
+          <div class="gallery-item">
+            <div class="gi-inner">🎬<br><span style="font-size:10px;">电影之夜</span></div>
+          </div>
+          <div class="gallery-item">
+            <div class="gi-inner">🪁<br><span style="font-size:10px;">放风筝</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Badge Collection -->
+      <div class="card">
+        <div class="card-header"><span class="icon">🏅</span> 徽章收藏</div>
+        <div class="badge-grid">
+          <div class="badge-item">
+            <div class="badge-img">🌟</div>
+            <div class="badge-name">连续7天</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-img">📖</div>
+            <div class="badge-name">阅读之星</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-img">🔬</div>
+            <div class="badge-name">实验达人</div>
+          </div>
+          <div class="badge-item">
+            <div class="badge-img">🗣️</div>
+            <div class="badge-name">口语勇士</div>
+          </div>
+          <div class="badge-item locked">
+            <div class="badge-img">🔒</div>
+            <div class="badge-name">连续30天</div>
+          </div>
+          <div class="badge-item locked">
+            <div class="badge-img">🔒</div>
+            <div class="badge-name">写作大师</div>
+          </div>
+          <div class="badge-item locked">
+            <div class="badge-img">🔒</div>
+            <div class="badge-name">全能王</div>
+          </div>
+          <div class="badge-item locked">
+            <div class="badge-img">🔒</div>
+            <div class="badge-name">探索家</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Silent Resource Repair Log -->
+      <div class="card">
+        <div class="card-header"><span class="icon">🔧</span> 静默资源修复日志</div>
+        <p style="font-size:12px;color:var(--text-secondary);margin-bottom:8px;">系统自动检测并静默修复的学习资源问题，无需家长操作</p>
+        <div class="repair-log-item">
+          <span>📺 「The Solar System」动画音频同步校准</span>
+          <span class="rl-type">已修复</span>
+        </div>
+        <div class="repair-log-item">
+          <span>🎵 听写模块第12课音频片段缺失补全</span>
+          <span class="rl-type">已修复</span>
+        </div>
+        <div class="repair-log-item">
+          <span>📝 「Irregular Verbs」练习答案校验更新</span>
+          <span class="rl-type">已修复</span>
+        </div>
+        <div class="repair-log-item">
+          <span>🖼️ 绘本第8页高清图片替换</span>
+          <span class="rl-type">已修复</span>
+        </div>
+        <div class="repair-log-item">
+          <span>🔊 Sparky语音包情感语调优化</span>
+          <span class="rl-type">已更新</span>
+        </div>
+        <div style="font-size:11px;color:var(--text-light);margin-top:8px;">
+          最近30天共自动修复 5 项资源问题，无需家长干预
+        </div>
+      </div>
+    </div>
+
+    <!-- 账户设置面板 (mode=settings 时显示) -->
+    <div class="password-change-panel" id="accountSettingsPanel" style="display:none;">
+      <div class="card-header"><span class="icon">🔐</span> 修改监护密码</div>
+      <div class="form-row">
+        <label>原密码</label>
+        <input type="password" id="pwdOld" placeholder="输入原密码" maxlength="20">
+      </div>
+      <div class="form-row">
+        <label>新密码</label>
+        <input type="password" id="pwdNew" placeholder="输入新密码（至少4位）" maxlength="20">
+      </div>
+      <div class="form-row">
+        <label>确认新密码</label>
+        <input type="password" id="pwdConfirm" placeholder="再次输入新密码" maxlength="20">
+      </div>
+      <div class="btn-row">
+        <button class="btn-save" onclick="changeParentPassword()">保存修改</button>
+        <button class="btn-reset" onclick="resetParentPassword()">重置为默认</button>
+      </div>
+      <div class="pwd-result" id="pwdResult"></div>
+    </div>
+
+    <!-- 邮件周报 -->
+    <div class="tab-content" id="tab-email" style="display:none;">
+      <div class="card" style="margin-top:12px;">
+        <div class="card-header"><span class="icon">📧</span> 邮件周报</div>
+        <p style="font-size:13px;color:var(--text-secondary);margin-bottom:12px;">将周报通过邮件发送给您</p>
+        <div class="form-row">
+          <label>接收邮箱</label>
+          <input type="email" id="emailAddress" placeholder="your@email.com" style="width:100%;padding:10px;border-radius:8px;border:1px solid var(--border);font-size:14px;font-family:inherit;">
+        </div>
+        <div style="margin-top:10px;display:flex;gap:8px;">
+          <button onclick="sendEmailReport()" style="flex:1;padding:10px;border-radius:12px;border:none;background:var(--primary);color:#fff;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;">📤 发送周报</button>
+          <button onclick="previewEmailReport()" style="padding:10px 16px;border-radius:12px;border:1px solid var(--border);background:transparent;font-size:13px;cursor:pointer;font-family:inherit;">👁 预览</button>
+        </div>
+        <div id="emailPreview" style="margin-top:12px;padding:12px;background:#f8f9fa;border-radius:8px;font-size:12px;line-height:1.6;display:none;"></div>
+        <div id="emailResult" style="font-size:12px;margin-top:8px;min-height:18px;"></div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+// Mode switching
+const modeDescriptions = {
+  silent: '仅每周语音周报 · 预计 ≤2 分钟/周',
+  warm: '语音周报 + 周末实验室 · 预计 15-20 分钟/周',
+  deep: '周报 + 周末实验室 + 深度思辨话题 + 拓展建议 · 预计 30-40 分钟/周',
+  settings: '修改监护密码 · 账户安全管理'
+};
+
+function switchMode(mode) {
+  document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-mode="${mode}"]`).classList.add('active');
+  document.getElementById('modeDesc').textContent = modeDescriptions[mode] || '';
+
+  // 切换面板
+  var tabContents = document.querySelectorAll('.tab-content');
+  var accountPanel = document.getElementById('accountSettingsPanel');
+  if (mode === 'settings') {
+    tabContents.forEach(function(c) { c.classList.remove('active'); });
+    if (accountPanel) accountPanel.style.display = 'block';
+  } else {
+    if (accountPanel) accountPanel.style.display = 'none';
+    // 恢复默认 tab
+    var activeTab = document.querySelector('.tab-btn.active');
+    if (activeTab) {
+      tabContents.forEach(function(c) { c.classList.remove('active'); });
+      var tabName = activeTab.getAttribute('data-tab');
+      var tabEl = document.getElementById('tab-' + tabName);
+      if (tabEl) tabEl.classList.add('active');
+    }
+  }
+  showToast('已切换至' + document.querySelector(`[data-mode="${mode}"]`).textContent.trim());
+}
+
+// Tab switching
+function switchTab(tabName) {
+  document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+  document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+  document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+  document.getElementById('tab-' + tabName).classList.add('active');
+}
+
+// =========================================================================
+// Voice Player — Web Speech API TTS (实时语音合成)
+// =========================================================================
+let vpSynth = null;
+let vpUtterance = null;
+let vpPlaying = false;
+let vpPaused = false;
+let vpProgress = 0;
+let vpTotalChars = 0;
+let vpCharIndex = 0;
+let vpStartTime = 0;
+let vpElapsedBeforePause = 0;
+let vpEstimatedDuration = 0;
+let vpUpdateTimer = null;
+let vpCurrentLang = 'zh-CN';
+
+/** 切换语音 */
+function changeVoice() {
+  var sel = document.getElementById('vpVoiceSelect');
+  vpCurrentLang = sel.value;
+  stopTTS();
+  vpProgress = 0;
+  document.getElementById('vpProgress').style.width = '0%';
+  document.getElementById('vpTime').textContent = '--:--';
+  document.getElementById('vpPlayBtn').textContent = '▶️';
+  document.getElementById('vpStatus').textContent = '已切换语音，点击播放';
+}
+
+/** 获取可用的语音列表 */
+function getBestVoice(lang) {
+  if (!vpSynth) return null;
+  var voices = vpSynth.getVoices();
+  // 精确匹配
+  var exact = voices.filter(function(v) { return v.lang === lang; });
+  if (exact.length > 0) return exact[0];
+  // 前缀匹配
+  var prefix = voices.filter(function(v) { return v.lang.indexOf(lang) === 0; });
+  if (prefix.length > 0) return prefix[0];
+  // 默认第一个
+  return voices.length > 0 ? voices[0] : null;
+}
+
+/** 收集周报文本内容，组装为 TTS 朗读文本 */
+function getReportText() {
+  const lines = [];
+  // 标题
+  const weekEl = document.querySelector('#voicePlayer .vp-week');
+  if (weekEl) lines.push(weekEl.textContent.trim());
+  // 学习亮点
+  const highlightCard = document.querySelector('#tab-report .card:nth-child(2)');
+  if (highlightCard) {
+    lines.push('学习亮点。');
+    const p = highlightCard.querySelector('p');
+    if (p) lines.push(p.textContent.replace(/\s+/g, ' ').trim());
+  }
+  // 核心进步
+  const infoCards = document.querySelectorAll('#tab-report .info-card');
+  infoCards.forEach(function(card) {
+    const h3 = card.querySelector('h3');
+    const p = card.querySelector('p');
+    if (h3) lines.push(h3.textContent.trim());
+    if (p) lines.push(p.textContent.replace(/\s+/g, ' ').trim());
+  });
+  // 模块完成情况
+  lines.push('模块完成情况。');
+  const barRows = document.querySelectorAll('#tab-report .bar-row');
+  barRows.forEach(function(row) {
+    const label = row.querySelector('.bar-label');
+    if (label) lines.push(label.textContent.trim());
+  });
+  return lines.join('。');
+}
+
+/** 估算中文朗读时长（毫秒），中文约 4 字/秒 */
+function estimateDuration(text) {
+  const chineseChars = (text.match(/[\u4e00-\u9fff]/g) || []).length;
+  const otherChars = text.length - chineseChars;
+  return Math.max(3000, chineseChars * 250 + otherChars * 80);
+}
+
+/** 格式化时间 */
+function formatTime(seconds) {
+  const m = Math.floor(seconds / 60);
+  const s = Math.floor(seconds % 60);
+  return m + ':' + (s < 10 ? '0' : '') + s;
+}
+
+/** 更新进度条 */
+function updateVPProgress() {
+  if (!vpPlaying || vpPaused) return;
+  var elapsed = vpElapsedBeforePause + (Date.now() - vpStartTime);
+  var pct = vpEstimatedDuration > 0 ? Math.min(100, (elapsed / vpEstimatedDuration) * 100) : 0;
+  document.getElementById('vpProgress').style.width = pct + '%';
+  var remaining = Math.max(0, Math.ceil((vpEstimatedDuration - elapsed) / 1000));
+  document.getElementById('vpTime').textContent = formatTime(remaining);
+}
+
+/** 停止 TTS */
+function stopTTS() {
+  if (vpUpdateTimer) { clearInterval(vpUpdateTimer); vpUpdateTimer = null; }
+  if (vpSynth) { vpSynth.cancel(); }
+  vpPlaying = false;
+  vpPaused = false;
+  vpUtterance = null;
+}
+
+/** 播放 TTS */
+function playTTS(text) {
+  stopTTS();
+  if (!('speechSynthesis' in window)) {
+    document.getElementById('vpStatus').textContent = '浏览器不支持语音合成';
+    return;
+  }
+  vpSynth = window.speechSynthesis;
+  vpUtterance = new SpeechSynthesisUtterance(text);
+  vpUtterance.lang = vpCurrentLang;
+  vpUtterance.rate = vpCurrentLang === 'zh-CN' ? 0.95 : 0.9;
+  vpUtterance.pitch = 1.05;
+  vpUtterance.volume = 1;
+  // 选择最佳语音
+  var voice = getBestVoice(vpCurrentLang);
+  if (voice) vpUtterance.voice = voice;
+
+  vpTotalChars = text.length;
+  vpCharIndex = 0;
+  vpElapsedBeforePause = 0;
+  vpEstimatedDuration = estimateDuration(text);
+  vpStartTime = Date.now();
+  vpPlaying = true;
+  vpPaused = false;
+
+  document.getElementById('vpPlayBtn').textContent = '⏸️';
+  document.getElementById('vpStatus').textContent = '正在播放语音周报…';
+  document.getElementById('vpProgress').style.width = '0%';
+  document.getElementById('vpTime').textContent = formatTime(vpEstimatedDuration / 1000);
+
+  // 边界事件：跟踪朗读进度
+  vpUtterance.onboundary = function(e) {
+    if (e.charIndex !== undefined) vpCharIndex = e.charIndex;
+  };
+
+  vpUtterance.onend = function() {
+    vpPlaying = false;
+    vpPaused = false;
+    if (vpUpdateTimer) { clearInterval(vpUpdateTimer); vpUpdateTimer = null; }
+    document.getElementById('vpProgress').style.width = '100%';
+    document.getElementById('vpTime').textContent = '0:00';
+    document.getElementById('vpPlayBtn').textContent = '🔄';
+    document.getElementById('vpStatus').textContent = '播放完毕';
+  };
+
+  vpUtterance.onerror = function(e) {
+    if (e.error === 'canceled' || e.error === 'interrupted') return;
+    stopTTS();
+    document.getElementById('vpPlayBtn').textContent = '▶️';
+    document.getElementById('vpStatus').textContent = '播放出错，请重试';
+  };
+
+  vpSynth.speak(vpUtterance);
+  vpUpdateTimer = setInterval(updateVPProgress, 200);
+}
+
+/** 播放/暂停/重播 切换 */
+function toggleVoice() {
+  // 如果正在播放 → 暂停
+  if (vpPlaying && !vpPaused) {
+    vpPaused = true;
+    vpElapsedBeforePause += Date.now() - vpStartTime;
+    if (vpUpdateTimer) { clearInterval(vpUpdateTimer); vpUpdateTimer = null; }
+    if (vpSynth) vpSynth.pause();
+    document.getElementById('vpPlayBtn').textContent = '▶️';
+    document.getElementById('vpStatus').textContent = '已暂停，点击继续收听';
+    return;
+  }
+  // 如果已暂停 → 恢复
+  if (vpPlaying && vpPaused) {
+    vpPaused = false;
+    vpStartTime = Date.now();
+    if (vpSynth) vpSynth.resume();
+    document.getElementById('vpPlayBtn').textContent = '⏸️';
+    document.getElementById('vpStatus').textContent = '正在播放语音周报…';
+    vpUpdateTimer = setInterval(updateVPProgress, 200);
+    return;
+  }
+  // 如果已播完或未开始 → 重新播放
+  if (vpProgress >= 100 && !vpPlaying && document.getElementById('vpPlayBtn').textContent === '🔄') {
+    vpProgress = 0;
+  }
+  var text = getReportText();
+  playTTS(text);
+}
+
+// Toast
+function showToast(msg) {
+  const toast = document.getElementById('toast');
+  toast.textContent = msg;
+  toast.classList.add('show');
+  clearTimeout(toast._timeout);
+  toast._timeout = setTimeout(() => toast.classList.remove('show'), 2000);
+}
+
+/** 打印学习报告 */
+function printReport() {
+  // 设置打印日期
+  var header = document.querySelector('.header');
+  header.setAttribute('data-print-date', new Date().toLocaleString('zh-CN'));
+  // 展开所有 tab 内容以便打印
+  var allTabs = document.querySelectorAll('.tab-content');
+  allTabs.forEach(function(t) { t.classList.add('active'); });
+  window.print();
+  // 恢复 tabs
+  allTabs.forEach(function(t) { t.classList.remove('active'); });
+  var activeTab = document.querySelector('.tab-btn.active');
+  if (activeTab) {
+    var tabName = activeTab.getAttribute('data-tab');
+    document.getElementById('tab-' + tabName).classList.add('active');
+  } else {
+    document.getElementById('tab-report').classList.add('active');
+  }
+}
+
+/** 修改监护密码 */
+function changeParentPassword() {
+  var oldPwd = document.getElementById('pwdOld').value.trim();
+  var newPwd = document.getElementById('pwdNew').value.trim();
+  var confirmPwd = document.getElementById('pwdConfirm').value.trim();
+  var resultEl = document.getElementById('pwdResult');
+
+  if (!oldPwd || !newPwd || !confirmPwd) {
+    resultEl.textContent = '请填写所有字段';
+    resultEl.className = 'pwd-result error';
+    return;
+  }
+  if (newPwd !== confirmPwd) {
+    resultEl.textContent = '两次输入的新密码不一致';
+    resultEl.className = 'pwd-result error';
+    return;
+  }
+
+  var result = ParentSettings.changePassword(oldPwd, newPwd);
+  resultEl.textContent = result.message;
+  resultEl.className = 'pwd-result ' + (result.success ? 'success' : 'error');
+
+  if (result.success) {
+    document.getElementById('pwdOld').value = '';
+    document.getElementById('pwdNew').value = '';
+    document.getElementById('pwdConfirm').value = '';
+  }
+}
+
+/** 重置密码为默认 */
+function resetParentPassword() {
+  if (confirm('确定要重置为默认密码（elite2024）吗？')) {
+    var result = ParentSettings.resetPassword();
+    var resultEl = document.getElementById('pwdResult');
+    resultEl.textContent = result.message;
+    resultEl.className = 'pwd-result ' + (result.success ? 'success' : 'error');
+    document.getElementById('pwdOld').value = '';
+    document.getElementById('pwdNew').value = '';
+    document.getElementById('pwdConfirm').value = '';
+  }
+}
+
+/** 生成邮件周报内容 */
+function generateEmailReportHTML() {
+  var now = new Date();
+  var weekStart = new Date(now);
+  weekStart.setDate(now.getDate() - now.getDay());
+  return '<div style="font-family:sans-serif;max-width:600px;margin:0 auto;">' +
+    '<h2>冒险岛英语 · 周报</h2>' +
+    '<p>时间：' + weekStart.toLocaleDateString('zh-CN') + ' - ' + now.toLocaleDateString('zh-CN') + '</p>' +
+    '<hr>' +
+    '<h3>📊 本周学习数据</h3>' +
+    '<p>学习天数：' + (document.getElementById('studyDays') ? document.getElementById('studyDays').textContent : 'N/A') + '</p>' +
+    '<p>学习时长：' + (document.getElementById('studyTime') ? document.getElementById('studyTime').textContent : 'N/A') + '</p>' +
+    '<p>本周新增词汇：' + (document.getElementById('newWords') ? document.getElementById('newWords').textContent : 'N/A') + '</p>' +
+    '<p>错题掌握率：' + (document.getElementById('masterRate') ? document.getElementById('masterRate').textContent : 'N/A') + '</p>' +
+    '<hr>' +
+    '<p style="font-size:11px;color:#999;">本邮件由冒险岛英语学习系统自动生成</p>' +
+    '</div>';
+}
+
+/** 发送邮件周报 */
+function sendEmailReport() {
+  var email = document.getElementById('emailAddress').value.trim();
+  if (!email) {
+    document.getElementById('emailResult').innerHTML = '<span style="color:#E74C3C;">请输入邮箱地址</span>';
+    return;
+  }
+  var subject = '冒险岛英语学习周报';
+  var body = generateEmailReportHTML();
+  var mailto = 'mailto:' + encodeURIComponent(email) + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+  window.open(mailto, '_blank');
+  document.getElementById('emailResult').innerHTML = '<span style="color:#27AE60;">已打开邮件客户端，请发送</span>';
+}
+
+/** 预览邮件周报 */
+function previewEmailReport() {
+  var preview = document.getElementById('emailPreview');
+  preview.style.display = 'block';
+  preview.innerHTML = generateEmailReportHTML();
+}
+
+// Wish management
+function deleteWish(btn) {
+  if (confirm('确定要删除这个心愿吗？')) {
+    const item = btn.closest('.wish-item');
+    item.style.transition = 'all 0.3s';
+    item.style.opacity = '0';
+    item.style.transform = 'translateX(-20px)';
+    setTimeout(() => item.remove(), 300);
+    showToast('心愿已删除');
+  }
+}
+
+function editWish() {
+  showToast('编辑功能已打开，修改后请点击确认');
+}
+
+function addWish() {
+  const name = document.getElementById('wishName').value.trim();
+  const desc = document.getElementById('wishDesc').value.trim();
+  const price = document.getElementById('wishPrice').value;
+  const category = document.getElementById('wishCategory').value;
+  if (!name || !desc || !price) {
+    showToast('请填写完整的奖励信息');
+    return;
+  }
+  const categoryLabel = { experience:'体验类', privilege:'特权类', material:'实物类', book:'书籍类' }[category];
+  const categoryIcon = { experience:'🎢', privilege:'👑', material:'🎁', book:'📖' }[category];
+  const categoryClass = { experience:'experience', privilege:'privilege', material:'material', book:'book' }[category];
+  const sunMarker = category === 'experience' ? ' <span class="sun-marker">☀️</span>' : '';
+
+  const container = document.querySelector('#tab-wish .card:nth-child(3)');
+  const lastWishItem = container.querySelector('.wish-item:last-of-type');
+  const newItem = document.createElement('div');
+  newItem.className = 'wish-item';
+  newItem.style.animation = 'fadeIn 0.3s ease';
+  newItem.innerHTML = `
+    <div class="wish-icon ${categoryClass}">${categoryIcon}</div>
+    <div class="wish-info">
+      <h4>${name}${sunMarker}</h4>
+      <p>${categoryLabel} · ${desc}</p>
+    </div>
+    <div>
+      <div class="wish-price">${price}🪙</div>
+      <div class="wish-status available" style="margin-top:4px;">可兑换</div>
+    </div>
+  `;
+  if (lastWishItem && lastWishItem.nextElementSibling) {
+    const before = lastWishItem.nextElementSibling;
+    before.parentNode.insertBefore(newItem, before);
+  } else {
+    const actions = container.querySelector('div:last-child');
+    if (actions && actions.style.display !== 'none') {
+      container.insertBefore(newItem, actions);
+    } else {
+      container.appendChild(newItem);
+    }
+  }
+
+  document.getElementById('wishName').value = '';
+  document.getElementById('wishDesc').value = '';
+  document.getElementById('wishPrice').value = '';
+  document.getElementById('addWishCard').style.display = 'none';
+  document.getElementById('showAddWishBtn').style.display = 'block';
+  showToast('新心愿已添加！');
+}
+
+// Initialize
+document.addEventListener('DOMContentLoaded', () => {
+  // Use setTimeout to allow CSS transition on initial load
+  setTimeout(() => {
+    document.getElementById('vpProgress').style.width = '0%';
+  }, 100);
+
+  // 初始化雷达图
+  updateParentRadar();
+  // 初始化动态警报
+  evaluateDynamicAlerts();
+});
+
+// =========================================================================
+// 诊断雷达图 — 从学习数据动态更新
+// =========================================================================
+function updateParentRadar() {
+  try {
+    // 从 localStorage 读取学生端诊断数据
+    var raw = localStorage.getItem('elite_english_diagnosticScores');
+    var scores = raw ? JSON.parse(raw) : null;
+    if (!scores) {
+      // 使用默认模拟数据
+      scores = { listening: 72, speaking: 65, reading: 80, writing: 58, dictation: 55 };
+    }
+
+    var dims = ['listening', 'speaking', 'reading', 'writing', 'dictation'];
+    var angles = [-90, -18, 54, 126, 198]; // 5个轴的角度（从顶部顺时针）
+    var cx = 150, cy = 150, maxR = 120;
+
+    var points = [];
+    dims.forEach(function (d, i) {
+      var val = Math.min(100, Math.max(0, scores[d] || 0));
+      var r = (val / 100) * maxR;
+      var rad = (angles[i] * Math.PI) / 180;
+      var x = cx + r * Math.cos(rad);
+      var y = cy + r * Math.sin(rad);
+      points.push(x.toFixed(1) + ',' + y.toFixed(1));
+
+      // 更新图例值
+      var valEl = document.getElementById('radarVal' + (i + 1));
+      if (valEl) valEl.textContent = val + '%';
+    });
+
+    var polygon = document.getElementById('parentRadarData');
+    if (polygon) polygon.setAttribute('points', points.join(' '));
+  } catch (e) {
+    console.log('雷达图更新失败:', e);
+  }
+}
+
+// =========================================================================
+// 动态学习警报 — 3天黄/7天橙/14天红 阈值
+// =========================================================================
+function evaluateDynamicAlerts() {
+  try {
+    var raw = localStorage.getItem('elite_english_learningHistory');
+    var history = raw ? JSON.parse(raw) : [];
+    if (!Array.isArray(history) || history.length === 0) return;
+
+    // 获取每日学习数据
+    var dailyData = {};
+    history.forEach(function (h) {
+      var day = h.date || '';
+      if (!day) return;
+      if (!dailyData[day]) dailyData[day] = { minutes: 0, modules: {} };
+      dailyData[day].minutes += (h.totalMinutes || 0);
+      if (h.modules) {
+        Object.keys(h.modules).forEach(function (m) {
+          dailyData[day].modules[m] = (dailyData[day].modules[m] || 0) + (h.modules[m] || 0);
+        });
+      }
+    });
+
+    var days = Object.keys(dailyData).sort();
+    if (days.length < 3) return;
+
+    var alerts = [];
+
+    // 检查连续学习时长下降
+    var recent3 = days.slice(-3);
+    var mins = recent3.map(function (d) { return dailyData[d].minutes; });
+    var declining = 0;
+    for (var i = 1; i < mins.length; i++) {
+      if (mins[i] < mins[i - 1] * 0.7) declining++;
+    }
+
+    var recent7 = days.slice(-7);
+    var mins7 = recent7.map(function (d) { return dailyData[d].minutes; });
+    var avgRecent3 = mins.reduce(function (a, b) { return a + b; }, 0) / 3;
+    var avgRecent7 = mins7.reduce(function (a, b) { return a + b; }, 0) / 7;
+
+    // 检查模块回避
+    var allModules = ['listening', 'speaking', 'reading', 'writing', 'dictation'];
+    var moduleAvoidance = [];
+    allModules.forEach(function (m) {
+      var consecutiveMiss = 0;
+      for (var d = recent7.length - 1; d >= 0; d--) {
+        var dayMods = dailyData[recent7[d]].modules;
+        if (!dayMods[m] || dayMods[m] === 0) {
+          consecutiveMiss++;
+        } else {
+          break;
+        }
+      }
+      if (consecutiveMiss >= 3) moduleAvoidance.push({ module: m, days: consecutiveMiss });
+    });
+
+    // 生成警报
+    var alertContainer = document.getElementById('tab-alert');
+    if (!alertContainer) return;
+
+    // 动态更新警报内容
+    var dynamicAlerts = '';
+
+    if (declining >= 3 && avgRecent3 < avgRecent7 * 0.7) {
+      dynamicAlerts += '<div class="alert-card yellow">';
+      dynamicAlerts += '<div class="alert-level">🟡 黄色提醒 · 需要关注</div>';
+      dynamicAlerts += '<div class="alert-text"><strong>连续' + declining + '天学习状态下降</strong><br>近3天平均学习时长(' + Math.round(avgRecent3) + '分钟)低于近7天平均(' + Math.round(avgRecent7) + '分钟)，建议关注。</div>';
+      dynamicAlerts += '<div class="alert-actions">📋 行动建议：关注孩子睡眠质量，睡前减少屏幕时间</div>';
+      dynamicAlerts += '<div class="alert-time">触发时间：' + new Date().toLocaleDateString('zh-CN') + '</div>';
+      dynamicAlerts += '</div>';
+    }
+
+    if (declining >= 7 || avgRecent3 < avgRecent7 * 0.5) {
+      dynamicAlerts += '<div class="alert-card orange">';
+      dynamicAlerts += '<div class="alert-level">🟠 橙色建议 · 建议行动</div>';
+      dynamicAlerts += '<div class="alert-text"><strong>学习状态持续下降</strong><br>近3天平均学习时长(' + Math.round(avgRecent3) + '分钟)显著低于近7天平均(' + Math.round(avgRecent7) + '分钟)，建议家长与孩子进行一次轻松的沟通。</div>';
+      dynamicAlerts += '<div class="alert-actions">📋 建议：了解是否有学习困难或兴趣变化，适当调整学习计划和难度</div>';
+      dynamicAlerts += '<div class="alert-time">触发时间：' + new Date().toLocaleDateString('zh-CN') + '</div>';
+      dynamicAlerts += '</div>';
+    }
+
+    moduleAvoidance.forEach(function (item) {
+      var labels = { listening: '听力', speaking: '口语', reading: '阅读', writing: '写作', dictation: '默写' };
+      var level = item.days >= 14 ? 'red' : item.days >= 7 ? 'orange' : 'yellow';
+      var levelLabel = level === 'red' ? '🔴 红色介入' : level === 'orange' ? '🟠 橙色建议' : '🟡 黄色提醒';
+      dynamicAlerts += '<div class="alert-card ' + level + '">';
+      dynamicAlerts += '<div class="alert-level">' + levelLabel + '</div>';
+      dynamicAlerts += '<div class="alert-text"><strong>' + (labels[item.module] || item.module) + '模块连续' + item.days + '天未练习</strong><br>孩子可能正在回避该模块，建议温和引导而非强制。</div>';
+      dynamicAlerts += '<div class="alert-actions">📋 建议：降低难度起点，用游戏化方式重新引入该模块</div>';
+      dynamicAlerts += '<div class="alert-time">触发时间：' + new Date().toLocaleDateString('zh-CN') + '</div>';
+      dynamicAlerts += '</div>';
+    });
+
+    // 更新动态警报区域（在静态警报之后）
+    var dynamicSection = document.getElementById('dynamicAlerts');
+    if (dynamicSection) {
+      dynamicSection.innerHTML = dynamicAlerts || '<div style="font-size:12px;color:var(--text-lighter);padding:8px;text-align:center;">✅ 当前无动态预警</div>';
+    }
+  } catch (e) {
+    console.log('警报评估失败:', e);
+  }
+}
+</script>
+
+</body>
+</html>

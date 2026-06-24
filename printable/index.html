@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>亲子共创任务 - 可打印模板</title>
+<style>
+  @media print {
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    .no-print { display: none !important; }
+    .template-card { break-inside: avoid; page-break-inside: avoid; }
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #f5f5f5; color: #333; line-height: 1.6; }
+  .container { max-width: 800px; margin: 0 auto; padding: 20px; }
+  .header { text-align: center; padding: 30px 20px; background: linear-gradient(135deg, #4CAF50, #2196F3); color: #fff; border-radius: 16px; margin-bottom: 24px; }
+  .header h1 { font-size: 28px; margin-bottom: 8px; }
+  .header p { font-size: 14px; opacity: 0.9; }
+  .toolbar { display: flex; gap: 10px; margin-bottom: 20px; flex-wrap: wrap; }
+  .toolbar button { padding: 10px 20px; border: none; border-radius: 10px; font-size: 14px; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+  .btn-print { background: #4CAF50; color: #fff; }
+  .btn-print:hover { background: #388E3C; }
+  .btn-back { background: #fff; color: #333; border: 1px solid #ddd; }
+  .btn-back:hover { background: #eee; }
+  .section-title { font-size: 20px; font-weight: 700; margin: 24px 0 16px; padding-bottom: 8px; border-bottom: 2px solid #4CAF50; display: flex; align-items: center; gap: 8px; }
+  .template-card { background: #fff; border-radius: 14px; padding: 24px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.06); border: 1px solid #eee; }
+  .template-card h3 { font-size: 18px; color: #2E7D32; margin-bottom: 8px; }
+  .template-card .meta { font-size: 12px; color: #999; margin-bottom: 12px; }
+  .template-card .steps { padding-left: 20px; }
+  .template-card .steps li { margin-bottom: 8px; font-size: 14px; }
+  .template-card .vocab { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+  .template-card .vocab span { background: #E8F5E9; color: #2E7D32; padding: 4px 10px; border-radius: 12px; font-size: 12px; }
+  .template-card .checklist { margin-top: 12px; }
+  .template-card .checklist label { display: flex; align-items: center; gap: 8px; font-size: 14px; margin-bottom: 4px; cursor: pointer; }
+  .template-card .checklist input[type="checkbox"] { width: 18px; height: 18px; accent-color: #4CAF50; }
+  @media (max-width: 600px) {
+    .container { padding: 12px; }
+    .template-card { padding: 16px; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="header">
+    <h1>👨‍👩‍👧 亲子共创任务模板</h1>
+    <p>冒险岛 · 周末实验室 | 全部免费可打印 | Sparky 语音引导完成</p>
+  </div>
+
+  <div class="toolbar no-print">
+    <button class="btn-print" onclick="window.print()">🖨️ 打印全部</button>
+    <button class="btn-back" onclick="history.back()">← 返回冒险岛</button>
+  </div>
+
+  <!-- ============ 英文简易食谱 ============ -->
+  <h2 class="section-title">🥪 英文简易食谱</h2>
+
+  <div class="template-card" id="recipe-sandwich">
+    <h3>🥪 Sandwich Making · 三明治制作</h3>
+    <div class="meta">难度：★☆☆ | 时间：15分钟 | 阶段：全阶段</div>
+    <p><strong>You will need / 你需要准备：</strong></p>
+    <ul class="steps">
+      <li>2 slices of bread (两片面包)</li>
+      <li>1 slice of cheese (一片芝士)</li>
+      <li>2 slices of ham (两片火腿)</li>
+      <li>Lettuce leaves (生菜叶)</li>
+      <li>Tomato slices (番茄片)</li>
+      <li>Butter or mayonnaise (黄油或蛋黄酱)</li>
+    </ul>
+    <p style="margin-top:12px;"><strong>Steps / 步骤：</strong></p>
+    <ol class="steps">
+      <li><strong>Spread</strong> butter on one side of each bread slice. (在每片面包的一面涂上黄油。)</li>
+      <li><strong>Place</strong> one slice of bread, buttered side up, on a plate. (把一片面包涂黄油的一面朝上放在盘子里。)</li>
+      <li><strong>Layer</strong> the cheese, ham, lettuce, and tomato on top. (依次放上芝士、火腿、生菜和番茄。)</li>
+      <li><strong>Cover</strong> with the other slice of bread, buttered side down. (盖上另一片面包，涂黄油的一面朝下。)</li>
+      <li><strong>Cut</strong> the sandwich in half and enjoy! (把三明治切成两半，享用吧！)</li>
+    </ol>
+    <div class="vocab">
+      <span>bread 面包</span><span>cheese 芝士</span><span>ham 火腿</span><span>lettuce 生菜</span><span>tomato 番茄</span><span>butter 黄油</span><span>spread 涂抹</span><span>layer 层层放置</span>
+    </div>
+    <div class="checklist">
+      <label><input type="checkbox"> I washed my hands before cooking. (做饭前我洗了手。)</label>
+      <label><input type="checkbox"> I said each ingredient name in English. (我用英语说了每个食材的名字。)</label>
+      <label><input type="checkbox"> I shared the sandwich with my family! (我和家人分享了三明治！)</label>
+    </div>
+  </div>
+
+  <div class="template-card" id="recipe-fruit-salad">
+    <h3>🥗 Fruit Salad · 水果沙拉</h3>
+    <div class="meta">难度：★☆☆ | 时间：10分钟 | 阶段：全阶段</div>
+    <p><strong>You will need / 你需要准备：</strong></p>
+    <ul class="steps">
+      <li>1 apple, diced (一个苹果，切丁)</li>
+      <li>1 banana, sliced (一根香蕉，切片)</li>
+      <li>10 grapes, halved (十颗葡萄，对半切)</li>
+      <li>1 orange, peeled and segmented (一个橙子，剥皮分瓣)</li>
+      <li>2 tablespoons yogurt (两勺酸奶)</li>
+      <li>1 teaspoon honey (一勺蜂蜜)</li>
+    </ul>
+    <p style="margin-top:12px;"><strong>Steps / 步骤：</strong></p>
+    <ol class="steps">
+      <li><strong>Wash</strong> all fruits thoroughly. (把所有水果洗干净。)</li>
+      <li><strong>Peel</strong> and <strong>cut</strong> the fruits into small pieces. (把水果剥皮切成小块。)</li>
+      <li><strong>Mix</strong> all fruits in a large bowl. (把所有水果放进大碗里混合。)</li>
+      <li><strong>Add</strong> yogurt and honey. <strong>Stir</strong> gently. (加入酸奶和蜂蜜，轻轻搅拌。)</li>
+      <li><strong>Serve</strong> and enjoy your healthy fruit salad! (装盘享用你的健康水果沙拉！)</li>
+    </ol>
+    <div class="vocab">
+      <span>apple 苹果</span><span>banana 香蕉</span><span>grape 葡萄</span><span>orange 橙子</span><span>yogurt 酸奶</span><span>honey 蜂蜜</span><span>wash 洗</span><span>peel 剥皮</span><span>mix 混合</span><span>stir 搅拌</span>
+    </div>
+  </div>
+
+  <div class="template-card" id="recipe-cookies">
+    <h3>🍪 Simple Cookies · 简易饼干</h3>
+    <div class="meta">难度：★★☆ | 时间：30分钟 | 阶段：全阶段</div>
+    <p><strong>You will need / 你需要准备：</strong></p>
+    <ul class="steps">
+      <li>100g butter, softened (100克黄油，软化)</li>
+      <li>50g sugar (50克糖)</li>
+      <li>150g flour (150克面粉)</li>
+      <li>1 egg (一个鸡蛋)</li>
+      <li>A pinch of salt (一小撮盐)</li>
+    </ul>
+    <p style="margin-top:12px;"><strong>Steps / 步骤：</strong></p>
+    <ol class="steps">
+      <li><strong>Preheat</strong> the oven to 180°C. (预热烤箱到180°C。)</li>
+      <li><strong>Mix</strong> butter and sugar until creamy. (把黄油和糖搅拌至奶油状。)</li>
+      <li><strong>Add</strong> the egg and mix well. (加入鸡蛋，搅拌均匀。)</li>
+      <li><strong>Add</strong> flour and salt. <strong>Knead</strong> into a dough. (加入面粉和盐，揉成面团。)</li>
+      <li><strong>Shape</strong> into small balls and place on a baking tray. (做成小球放在烤盘上。)</li>
+      <li><strong>Bake</strong> for 12-15 minutes until golden. (烤12-15分钟至金黄色。)</li>
+    </ol>
+    <div class="vocab">
+      <span>butter 黄油</span><span>sugar 糖</span><span>flour 面粉</span><span>egg 鸡蛋</span><span>preheat 预热</span><span>knead 揉面</span><span>bake 烤</span><span>golden 金黄色</span>
+    </div>
+  </div>
+
+  <!-- ============ 家庭科学小实验 ============ -->
+  <h2 class="section-title">🔬 家庭科学小实验</h2>
+
+  <div class="template-card" id="experiment-volcano">
+    <h3>🌋 Volcano Eruption · 火山爆发实验</h3>
+    <div class="meta">难度：★☆☆ | 时间：10分钟 | 阶段：全阶段</div>
+    <p><strong>You will need / 你需要准备：</strong></p>
+    <ul class="steps">
+      <li>Baking soda (小苏打)</li>
+      <li>Vinegar (白醋)</li>
+      <li>Red food coloring (红色食用色素)</li>
+      <li>A small bottle or cup (一个小瓶子或杯子)</li>
+      <li>A tray to catch the "lava" (一个托盘接住"岩浆")</li>
+    </ul>
+    <p style="margin-top:12px;"><strong>Steps / 步骤：</strong></p>
+    <ol class="steps">
+      <li><strong>Place</strong> the bottle on the tray. (把瓶子放在托盘上。)</li>
+      <li><strong>Add</strong> 2 spoons of baking soda into the bottle. (往瓶子里加两勺小苏打。)</li>
+      <li><strong>Add</strong> a few drops of red food coloring. (加几滴红色食用色素。)</li>
+      <li>Slowly <strong>pour</strong> vinegar into the bottle. (慢慢把醋倒入瓶子。)</li>
+      <li><strong>Observe</strong> the eruption! What do you see? (观察"喷发"！你看到了什么？)</li>
+    </ol>
+    <p style="margin-top:8px;font-size:13px;color:#666;">🧪 <strong>Science: </strong>Baking soda (a base) reacts with vinegar (an acid) to produce carbon dioxide gas, which creates bubbles and pushes the liquid out — just like a volcanic eruption!</p>
+    <div class="vocab">
+      <span>baking soda 小苏打</span><span>vinegar 醋</span><span>eruption 喷发</span><span>observe 观察</span><span>reaction 反应</span><span>gas 气体</span><span>bubble 气泡</span>
+    </div>
+  </div>
+
+  <div class="template-card" id="experiment-rainbow">
+    <h3>🌈 Rainbow Density Column · 彩虹密度柱</h3>
+    <div class="meta">难度：★★☆ | 时间：15分钟 | 阶段：全阶段</div>
+    <p><strong>You will need / 你需要准备：</strong></p>
+    <ul class="steps">
+      <li>Honey (蜂蜜)</li><li>Dish soap (洗洁精)</li><li>Water (水)</li>
+      <li>Vegetable oil (植物油)</li><li>Food coloring (食用色素)</li>
+      <li>A tall clear glass (一个高透明玻璃杯)</li>
+    </ul>
+    <p style="margin-top:12px;"><strong>Steps / 步骤：</strong></p>
+    <ol class="steps">
+      <li><strong>Pour</strong> honey into the glass first (most dense). (先倒入蜂蜜——密度最大。)</li>
+      <li>Slowly <strong>add</strong> colored dish soap down the side. (沿杯壁慢慢倒入有色洗洁精。)</li>
+      <li>Slowly <strong>add</strong> colored water. (慢慢倒入有色水。)</li>
+      <li>Finally, <strong>add</strong> vegetable oil on top (least dense). (最后倒入植物油——密度最小。)</li>
+      <li><strong>Observe</strong> the layers! Why don't they mix? (观察分层！为什么它们不混合？)</li>
+    </ol>
+    <div class="vocab">
+      <span>density 密度</span><span>layer 层</span><span>honey 蜂蜜</span><span>oil 油</span><span>pour 倒入</span><span>liquid 液体</span>
+    </div>
+  </div>
+
+  <!-- ============ 城市探索任务卡 ============ -->
+  <h2 class="section-title">🏙️ 城市探索任务卡</h2>
+
+  <div class="template-card" id="explore-nature">
+    <h3>🌳 Park Nature Hunt · 公园自然探索卡</h3>
+    <div class="meta">难度：★☆☆ | 时间：自由 | 阶段：2-6</div>
+    <p><strong>Mission / 任务：</strong>Find these items in a park and write their English names!</p>
+    <div class="checklist">
+      <label><input type="checkbox"> 🌿 A green leaf (一片绿叶) — Write: ______________</label>
+      <label><input type="checkbox"> 🌸 A flower (一朵花) — What color? ______________</label>
+      <label><input type="checkbox"> 🐦 A bird (一只鸟) — What is it doing? ______________</label>
+      <label><input type="checkbox"> 🐜 An insect (一只昆虫) — How many legs? ______________</label>
+      <label><input type="checkbox"> 🪨 A rock (一块石头) — Is it big or small? ______________</label>
+      <label><input type="checkbox"> 🌲 A tall tree (一棵大树) — Describe it: ______________</label>
+      <label><input type="checkbox"> ☁️ The sky (天空) — What color is it today? ______________</label>
+      <label><input type="checkbox"> 💨 The wind (风) — Can you feel it? ______________</label>
+    </div>
+    <p style="margin-top:12px;font-size:13px;color:#666;">📝 <strong>Bonus: </strong>Draw a picture of your favorite thing you found!</p>
+  </div>
+
+  <div class="template-card" id="explore-supermarket">
+    <h3>🛒 Supermarket English Hunt · 超市英语探索卡</h3>
+    <div class="meta">难度：★★☆ | 时间：自由 | 阶段：2-6</div>
+    <p><strong>Mission / 任务：</strong>Find these items in the supermarket and write their English names!</p>
+    <div class="checklist">
+      <label><input type="checkbox"> 🍎 A red fruit: ______________</label>
+      <label><input type="checkbox"> 🥛 A dairy product (乳制品): ______________</label>
+      <label><input type="checkbox"> 🍞 Something from the bakery (烘焙食品): ______________</label>
+      <label><input type="checkbox"> 🥦 A green vegetable: ______________</label>
+      <label><input type="checkbox"> 🍪 A snack (零食): ______________</label>
+      <label><input type="checkbox"> 🥤 A drink: ______________</label>
+      <label><input type="checkbox"> 📦 Something in a box: ______________</label>
+      <label><input type="checkbox"> 🛍️ Something in a bag: ______________</label>
+    </div>
+    <p style="margin-top:12px;font-size:13px;color:#666;">📝 <strong>Challenge: </strong>Read 3 product labels in English. What words do you recognize?</p>
+  </div>
+
+  <div class="template-card" id="explore-architecture">
+    <h3>🏛️ City Architecture Explorer · 城市建筑探索卡</h3>
+    <div class="meta">难度：★★☆ | 时间：自由 | 阶段：2-6</div>
+    <p><strong>Mission / 任务：</strong>Explore your city and describe the buildings you see!</p>
+    <div class="checklist">
+      <label><input type="checkbox"> 🏢 The tallest building (最高的建筑) — How many floors? ______________</label>
+      <label><input type="checkbox"> 🏛️ The oldest building (最老的建筑) — When was it built? ______________</label>
+      <label><input type="checkbox"> 🏠 A house (一座房子) — What color is it? ______________</label>
+      <label><input type="checkbox"> 🏪 A shop (一家商店) — What does it sell? ______________</label>
+      <label><input type="checkbox"> 🚉 A station (一个车站) — What transportation? ______________</label>
+      <label><input type="checkbox"> 🌉 A bridge (一座桥) — What is it made of? ______________</label>
+    </div>
+    <p style="margin-top:12px;font-size:13px;color:#666;">📝 <strong>Draw your favorite building and write 3 sentences about it in English!</strong></p>
+  </div>
+
+  <div style="text-align:center; padding: 30px; color:#999; font-size:13px;">
+    <p>冒险岛 · 亲子共创任务模板 | 系统原创 + 公共领域素材 | 免费可打印</p>
+    <p>Sparky 语音引导完成 · 单人探索模式同样适用</p>
+  </div>
+
+</div>
+</body>
+</html>

@@ -1,0 +1,452 @@
+{
+  "textbookSync": {
+    "id": "textbook",
+    "name": "沪教版教材同步",
+    "icon": "📖",
+    "description": "100%匹配沪教牛津版教材体系，校内同步夯实核心素材",
+    "color": "#4CAF50",
+    "items": [
+      {
+        "id": "shanghai-micro-school",
+        "source": "上海微校（上海市空中课堂）",
+        "sourceUrl": "https://smile.shec.edu.cn/",
+        "authority": "上海市教委官方公益平台",
+        "description": "沪教牛津版小学英语 4-7 年级全册同步授课视频、单元知识点精讲、期末复习课",
+        "stageRange": [1, 6],
+        "type": "video",
+        "links": [
+          { "label": "4A 全册同步课", "url": "https://smile.shec.edu.cn/", "grade": "四年级上" },
+          { "label": "4B 全册同步课", "url": "https://smile.shec.edu.cn/", "grade": "四年级下" },
+          { "label": "5A 预习课", "url": "https://smile.shec.edu.cn/", "grade": "五年级上" },
+          { "label": "单元知识点精讲", "url": "https://smile.shec.edu.cn/", "grade": "综合" },
+          { "label": "期末复习课", "url": "https://smile.shec.edu.cn/", "grade": "综合" }
+        ],
+        "offlineNote": "需联网观看官方课程",
+        "tags": ["官方", "课标同步", "权威"]
+      },
+      {
+        "id": "bilibili-oxford-animation",
+        "source": "B站沪教牛津英语课文动画",
+        "sourceUrl": "https://search.bilibili.com/all?keyword=沪教牛津英语+课文动画",
+        "authority": "B站教育类UP主公开投稿",
+        "description": "动画化课文、单元单词跟读、语法点拆解，每个知识点配置2-3个备用链接",
+        "stageRange": [1, 5],
+        "type": "video",
+        "links": [
+          { "label": "4A 课文动画版", "url": "https://search.bilibili.com/all?keyword=沪教牛津英语+四年级上+课文动画", "fallback": "https://search.bilibili.com/all?keyword=牛津英语+4A+课文", "grade": "四年级上" },
+          { "label": "4B 课文动画版", "url": "https://search.bilibili.com/all?keyword=沪教牛津英语+四年级下+课文动画", "fallback": "https://search.bilibili.com/all?keyword=牛津英语+4B+课文", "grade": "四年级下" },
+          { "label": "单元单词带读", "url": "https://search.bilibili.com/all?keyword=沪教牛津英语+单词跟读", "fallback": "https://search.bilibili.com/all?keyword=牛津英语+单词朗读", "grade": "综合" },
+          { "label": "语法点精讲", "url": "https://search.bilibili.com/all?keyword=沪教牛津英语+语法", "fallback": "https://search.bilibili.com/all?keyword=小学英语语法+沪教版", "grade": "综合" }
+        ],
+        "offlineNote": "需联网观看B站视频",
+        "tags": ["动画", "跟读", "语法"],
+        "compliance": "完整标注资源来源与创作者信息，仅限个人学习使用，不剪辑、不二次传播"
+      },
+      {
+        "id": "bilibili-exam-tutorial",
+        "source": "B站上海校内真题讲解",
+        "sourceUrl": "https://search.bilibili.com/all?keyword=上海小学英语+真题",
+        "authority": "B站教育类UP主公开投稿",
+        "description": "上海校内真题解析、易错题讲解、考试技巧",
+        "stageRange": [2, 6],
+        "type": "video",
+        "links": [
+          { "label": "四年级真题解析", "url": "https://search.bilibili.com/all?keyword=上海四年级英语+真题", "fallback": "https://search.bilibili.com/all?keyword=上海小学英语+试卷", "grade": "四年级" },
+          { "label": "易错题专项", "url": "https://search.bilibili.com/all?keyword=小学英语易错题+上海", "fallback": "https://search.bilibili.com/all?keyword=英语易错题+小学", "grade": "综合" }
+        ],
+        "offlineNote": "需联网观看B站视频",
+        "tags": ["真题", "考试", "易错"],
+        "compliance": "完整标注资源来源与创作者信息，仅限个人学习使用"
+      }
+    ]
+  },
+  "gradedListening": {
+    "id": "listening",
+    "name": "分级听力与动画泛听",
+    "icon": "🎧",
+    "description": "泛听磨耳朵、培养语感，难度随学习阶段阶梯递进",
+    "color": "#2196F3",
+    "items": [
+      {
+        "id": "little-fox",
+        "source": "Little Fox English（小狐狸英语）",
+        "sourceUrl": "https://www.littlefox.com/",
+        "authority": "B站官方账号公开投稿 / 官网免费级内容",
+        "description": "L1-L9 难度分级英语动画，覆盖虚构故事、科普启蒙两大主题，发音纯正、语速适配少儿认知",
+        "stageRange": [1, 4],
+        "type": "video",
+        "links": [
+          { "label": "L1 入门级（单句故事）", "url": "https://search.bilibili.com/all?keyword=Little+Fox+L1", "fallback": "https://www.littlefox.com/en/readers", "level": "L1", "lexile": "BR-200L", "stage": 1 },
+          { "label": "L2 基础级（短篇故事）", "url": "https://search.bilibili.com/all?keyword=Little+Fox+L2", "fallback": "https://www.littlefox.com/en/readers", "level": "L2", "lexile": "100L-300L", "stage": 1 },
+          { "label": "L3 进阶级（系列故事）", "url": "https://search.bilibili.com/all?keyword=Little+Fox+L3", "fallback": "https://www.littlefox.com/en/readers", "level": "L3", "lexile": "200L-400L", "stage": 2 },
+          { "label": "L4-L5 中级（章节故事）", "url": "https://search.bilibili.com/all?keyword=Little+Fox+L4", "fallback": "https://www.littlefox.com/en/readers", "level": "L4-L5", "lexile": "300L-550L", "stage": 3 },
+          { "label": "L6-L7 中高级（科普+故事）", "url": "https://search.bilibili.com/all?keyword=Little+Fox+L6", "fallback": "https://www.littlefox.com/en/readers", "level": "L6-L7", "lexile": "450L-700L", "stage": 4 }
+        ],
+        "offlineNote": "需联网观看，部分内容官网免费",
+        "tags": ["分级动画", "故事", "科普", "泛听"]
+      },
+      {
+        "id": "bbc-earth-kids",
+        "source": "BBC Earth Kids（BBC地球儿童版）",
+        "sourceUrl": "https://www.bbcearth.com/",
+        "authority": "B站官方授权科普片段 / 官网免费公开内容",
+        "description": "自然、动物、地理类科普短视频，语言地道，非虚构主题丰富",
+        "stageRange": [3, 6],
+        "type": "video",
+        "links": [
+          { "label": "动物世界系列", "url": "https://search.bilibili.com/all?keyword=BBC+Earth+Kids+animals", "fallback": "https://www.bbcearth.com/", "topic": "动物" },
+          { "label": "海洋探索系列", "url": "https://search.bilibili.com/all?keyword=BBC+Earth+ocean+kids", "fallback": "https://www.bbcearth.com/", "topic": "海洋" },
+          { "label": "自然奇观系列", "url": "https://search.bilibili.com/all?keyword=BBC+Earth+nature+kids", "fallback": "https://www.bbcearth.com/", "topic": "自然" },
+          { "label": "地理探险系列", "url": "https://search.bilibili.com/all?keyword=BBC+Earth+geography+kids", "fallback": "https://www.bbcearth.com/", "topic": "地理" }
+        ],
+        "offlineNote": "需联网观看",
+        "tags": ["科普", "非虚构", "地道发音"],
+        "thinkingPrompts": [
+          "What is the most surprising animal fact you learned from this video?",
+          "How do animals adapt to their environment? Give an example.",
+          "If you could explore any place on Earth, where would you go and why?"
+        ]
+      },
+      {
+        "id": "disney-magic-english",
+        "source": "迪士尼神奇英语",
+        "sourceUrl": "https://search.bilibili.com/all?keyword=迪士尼神奇英语",
+        "authority": "公开免费的经典少儿英语教学片段",
+        "description": "经典迪士尼片段改编的教学内容，生活化句型密集，适合口语跟读和情景角色扮演",
+        "stageRange": [1, 3],
+        "type": "video",
+        "links": [
+          { "label": "第1-10集（基础日常）", "url": "https://search.bilibili.com/all?keyword=迪士尼神奇英语+1", "fallback": "https://search.bilibili.com/all?keyword=Disney+Magic+English", "level": "入门" },
+          { "label": "第11-20集（生活场景）", "url": "https://search.bilibili.com/all?keyword=迪士尼神奇英语+11", "fallback": "https://search.bilibili.com/all?keyword=Disney+Magic+English", "level": "基础" },
+          { "label": "第21-32集（进阶表达）", "url": "https://search.bilibili.com/all?keyword=迪士尼神奇英语+21", "fallback": "https://search.bilibili.com/all?keyword=Disney+Magic+English", "level": "进阶" }
+        ],
+        "offlineNote": "需联网观看",
+        "tags": ["动画", "口语跟读", "角色扮演", "生活化"],
+        "activities": ["影子跟读训练", "情景角色扮演", "句型模仿秀"]
+      }
+    ]
+  },
+  "gradedReading": {
+    "id": "reading",
+    "name": "分级阅读",
+    "icon": "📚",
+    "description": "覆盖虚构故事与非虚构科普，匹配各阶段蓝思值要求",
+    "color": "#FF9800",
+    "items": [
+      {
+        "id": "oxford-owl",
+        "source": "Oxford Owl 牛津免费电子图书馆",
+        "sourceUrl": "https://www.oxfordowl.co.uk/",
+        "authority": "牛津大学出版社官方免费专区",
+        "description": "数百本牛津树系列免费分级电子书，含虚构故事、科普读物，配套原版音频",
+        "stageRange": [1, 6],
+        "type": "ebook",
+        "links": [
+          { "label": "L1-L3 入门级有声书", "url": "https://www.oxfordowl.co.uk/for-home/find-a-book/library-page/", "fallback": "https://www.oxfordowl.co.uk/", "level": "入门", "lexile": "BR-200L", "stage": 1 },
+          { "label": "L4-L6 基础级有声书", "url": "https://www.oxfordowl.co.uk/for-home/find-a-book/library-page/", "fallback": "https://www.oxfordowl.co.uk/", "level": "基础", "lexile": "200L-400L", "stage": 2 },
+          { "label": "L7-L9 进阶级", "url": "https://www.oxfordowl.co.uk/for-home/find-a-book/library-page/", "fallback": "https://www.oxfordowl.co.uk/", "level": "进阶", "lexile": "400L-600L", "stage": 3 },
+          { "label": "L10+ 高阶 + 科普", "url": "https://www.oxfordowl.co.uk/for-home/find-a-book/library-page/", "fallback": "https://www.oxfordowl.co.uk/", "level": "高阶", "lexile": "500L-800L", "stage": 4 }
+        ],
+        "offlineNote": "需注册免费牛津账号，在线浏览电子书",
+        "tags": ["牛津树", "分级阅读", "有声书", "权威"],
+        "compliance": "仅做跳转引导，不批量下载、不转载内容，引导用户支持正版",
+        "registerGuide": "访问官网注册免费家长账号，即可浏览全部免费电子书"
+      },
+      {
+        "id": "nat-geo-kids",
+        "source": "National Geographic Kids（国家地理儿童版）",
+        "sourceUrl": "https://kids.nationalgeographic.com/",
+        "authority": "官网免费公开科普文章 / B站官方科普短视频",
+        "description": "自然、地理、生物类非虚构文本/视频，蓝思值覆盖 400L-900L",
+        "stageRange": [2, 6],
+        "type": "mixed",
+        "links": [
+          { "label": "Animals 动物专栏", "url": "https://kids.nationalgeographic.com/animals/", "fallback": "https://search.bilibili.com/all?keyword=National+Geographic+Kids+animals", "topic": "动物", "lexile": "400L-700L", "stage": 2 },
+          { "label": "Science 科学专栏", "url": "https://kids.nationalgeographic.com/science/", "fallback": "https://search.bilibili.com/all?keyword=National+Geographic+Kids+science", "topic": "科学", "lexile": "500L-800L", "stage": 3 },
+          { "label": "History 历史专栏", "url": "https://kids.nationalgeographic.com/history/", "fallback": "https://search.bilibili.com/all?keyword=National+Geographic+Kids+history", "topic": "历史", "lexile": "500L-800L", "stage": 4 },
+          { "label": "Weird But True 奇趣百科", "url": "https://kids.nationalgeographic.com/weird-but-true/", "fallback": "https://search.bilibili.com/all?keyword=National+Geographic+Kids+weird", "topic": "奇趣", "lexile": "400L-700L", "stage": 2 }
+        ],
+        "offlineNote": "官网文章需联网阅读，B站视频需联网播放",
+        "tags": ["非虚构", "科普", "权威", "思辨"],
+        "thinkingPrompts": [
+          "What is the most interesting fact you learned from this article?",
+          "How does this topic connect to what you learned in school?",
+          "If you were a scientist studying this topic, what question would you want to answer next?"
+        ]
+      },
+      {
+        "id": "starfall",
+        "source": "Starfall 免费启蒙板块",
+        "sourceUrl": "https://www.starfall.com/",
+        "authority": "Starfall 官网免费专区",
+        "description": "自然拼读、基础词汇、简单互动绘本",
+        "stageRange": [1, 2],
+        "type": "interactive",
+        "links": [
+          { "label": "ABCs 字母与自然拼读", "url": "https://www.starfall.com/h/ltr-classic/", "fallback": "https://www.starfall.com/", "topic": "自然拼读" },
+          { "label": "Learn to Read 基础阅读", "url": "https://www.starfall.com/h/ltr-classic/", "fallback": "https://www.starfall.com/", "topic": "基础阅读" },
+          { "label": "It's Fun to Read 趣味阅读", "url": "https://www.starfall.com/h/index-grades123.php", "fallback": "https://www.starfall.com/", "topic": "趣味阅读" }
+        ],
+        "offlineNote": "需联网互动，免费板块无需注册",
+        "tags": ["自然拼读", "启蒙", "互动绘本", "基础词汇"]
+      }
+    ]
+  },
+  "vocabGrammar": {
+    "id": "vocab",
+    "name": "词汇与语法练习",
+    "icon": "📝",
+    "description": "单词默写、语法巩固，互动性强，支持多种记忆模式",
+    "color": "#9C27B0",
+    "items": [
+      {
+        "id": "quizlet-vocab",
+        "source": "Quizlet 共享词库",
+        "sourceUrl": "https://quizlet.com/",
+        "authority": "Quizlet 平台用户公开共享的免费词库",
+        "description": "沪教版各单元词汇、KET高频词、易错词等单词卡，支持拼写、听写、测试等多种记忆模式",
+        "stageRange": [1, 6],
+        "type": "interactive",
+        "links": [
+          { "label": "沪教版 4A 词汇卡", "url": "https://quizlet.com/search?query=沪教牛津英语+四年级&type=sets", "fallback": "https://quizlet.com/search?query=Oxford+English+grade+4&type=sets", "topic": "四年级词汇" },
+          { "label": "沪教版 5A 词汇卡", "url": "https://quizlet.com/search?query=沪教牛津英语+五年级&type=sets", "fallback": "https://quizlet.com/search?query=Oxford+English+grade+5&type=sets", "topic": "五年级词汇" },
+          { "label": "KET 高频词汇卡", "url": "https://quizlet.com/search?query=KET+vocabulary&type=sets", "fallback": "https://quizlet.com/search?query=Cambridge+KET+words&type=sets", "topic": "KET词汇" },
+          { "label": "易错词专项卡", "url": "https://quizlet.com/search?query=常见英语易错词&type=sets", "fallback": "https://quizlet.com/search?query=common+English+spelling+mistakes&type=sets", "topic": "易错词" }
+        ],
+        "offlineNote": "需联网使用Quizlet，免费功能包含单词卡、拼写、测试",
+        "tags": ["单词卡", "拼写", "听写", "KET"],
+        "compliance": "调用公开词库链接，标注词库来源，不用于商业用途"
+      },
+      {
+        "id": "british-council-kids",
+        "source": "British Council LearnEnglish Kids",
+        "sourceUrl": "https://learnenglishkids.britishcouncil.org/",
+        "authority": "英国文化协会官方免费平台",
+        "description": "分级语法游戏、听力练习、读写习题，对应 CEFR A1-B1 级别，匹配 KET/PET 能力要求",
+        "stageRange": [2, 6],
+        "type": "interactive",
+        "links": [
+          { "label": "Grammar Practice 语法练习", "url": "https://learnenglishkids.britishcouncil.org/grammar-practice", "fallback": "https://learnenglishkids.britishcouncil.org/", "topic": "语法", "cefr": "A1-B1" },
+          { "label": "Listening 听力练习", "url": "https://learnenglishkids.britishcouncil.org/listen-watch", "fallback": "https://learnenglishkids.britishcouncil.org/", "topic": "听力", "cefr": "A1-B1" },
+          { "label": "Reading & Writing 读写练习", "url": "https://learnenglishkids.britishcouncil.org/read-write", "fallback": "https://learnenglishkids.britishcouncil.org/", "topic": "读写", "cefr": "A1-B1" },
+          { "label": "Fun & Games 趣味游戏", "url": "https://learnenglishkids.britishcouncil.org/fun-games", "fallback": "https://learnenglishkids.britishcouncil.org/", "topic": "游戏", "cefr": "A1-A2" }
+        ],
+        "offlineNote": "需联网使用，完全免费",
+        "tags": ["语法", "听力", "读写", "剑桥衔接", "官方"]
+      }
+    ]
+  },
+  "shanghaiLocal": {
+    "id": "shanghai",
+    "name": "上海本土特色",
+    "icon": "🏙️",
+    "description": "贴合上海学生生活经验，是系统本土化的专属补充",
+    "color": "#E91E63",
+    "items": [
+      {
+        "id": "shanghai-astronomy",
+        "source": "上海天文馆双语科普",
+        "sourceUrl": "https://www.sstm-sam.org.cn/",
+        "authority": "上海天文馆官方平台",
+        "description": "天文知识双语科普，宇宙探索主题英语阅读",
+        "stageRange": [2, 6],
+        "type": "mixed",
+        "links": [
+          { "label": "天文馆双语导览", "url": "https://www.sstm-sam.org.cn/", "fallback": "https://search.bilibili.com/all?keyword=上海天文馆+英语", "topic": "天文" }
+        ],
+        "offlineNote": "官网需联网浏览",
+        "tags": ["天文", "双语", "上海", "科普"],
+        "thinkingPrompts": [
+          "If you could visit any planet in our solar system, which one would you choose and why?",
+          "What do you think is the most interesting thing about black holes?"
+        ]
+      },
+      {
+        "id": "shanghai-metro",
+        "source": "上海地铁发展史双语内容",
+        "sourceUrl": "https://service.shmetro.com/",
+        "authority": "上海地铁官方平台 / B站本土科普UP主",
+        "description": "上海地铁发展史、城市交通主题双语文章/短视频",
+        "stageRange": [2, 5],
+        "type": "mixed",
+        "links": [
+          { "label": "上海地铁发展史（双语）", "url": "https://search.bilibili.com/all?keyword=上海地铁+发展史+英语", "fallback": "https://service.shmetro.com/", "topic": "城市交通" }
+        ],
+        "offlineNote": "需联网浏览",
+        "tags": ["交通", "城市", "上海", "双语"],
+        "thinkingPrompts": [
+          "How does Shanghai Metro compare to subway systems in other cities like New York or London?",
+          "What are the advantages of taking the metro versus driving a car?"
+        ]
+      },
+      {
+        "id": "shanghai-huangpu-river",
+        "source": "黄浦江生态治理双语科普",
+        "sourceUrl": "https://search.bilibili.com/all?keyword=黄浦江+生态治理+英语",
+        "authority": "上海文旅平台 / B站本土科普UP主",
+        "description": "黄浦江生态治理、苏州河治理等本土环境主题双语内容",
+        "stageRange": [3, 6],
+        "type": "mixed",
+        "links": [
+          { "label": "黄浦江生态治理（双语）", "url": "https://search.bilibili.com/all?keyword=黄浦江+生态治理+英语", "fallback": "https://search.bilibili.com/all?keyword=Huangpu+River+ecology", "topic": "生态环境" }
+        ],
+        "offlineNote": "需联网浏览",
+        "tags": ["生态", "环保", "上海", "思辨"],
+        "thinkingPrompts": [
+          "How has the Huangpu River changed over the past 20 years?",
+          "Compare Shanghai's waste sorting system with other cities. What makes it unique?"
+        ]
+      },
+      {
+        "id": "shanghai-waste-sorting",
+        "source": "上海垃圾分类双语科普",
+        "sourceUrl": "https://search.bilibili.com/all?keyword=上海垃圾分类+英语",
+        "authority": "上海官方科普平台 / B站本土科普UP主",
+        "description": "垃圾分类知识双语科普，环保主题英语阅读",
+        "stageRange": [1, 4],
+        "type": "mixed",
+        "links": [
+          { "label": "垃圾分类双语科普", "url": "https://search.bilibili.com/all?keyword=上海垃圾分类+英语", "fallback": "https://search.bilibili.com/all?keyword=waste+sorting+Shanghai", "topic": "垃圾分类" }
+        ],
+        "offlineNote": "需联网浏览",
+        "tags": ["环保", "垃圾分类", "上海", "双语"],
+        "thinkingPrompts": [
+          "Compare Shanghai's waste sorting system with other cities. What makes it unique?",
+          "Why is waste sorting important for our planet?"
+        ]
+      },
+      {
+        "id": "shanghai-architecture",
+        "source": "上海城市建筑双语科普",
+        "sourceUrl": "https://search.bilibili.com/all?keyword=上海建筑+英语+科普",
+        "authority": "上海文旅平台 / B站本土科普UP主",
+        "description": "外滩建筑群、石库门、上海中心等本土建筑双语科普",
+        "stageRange": [2, 6],
+        "type": "mixed",
+        "links": [
+          { "label": "外滩建筑群双语导览", "url": "https://search.bilibili.com/all?keyword=上海建筑+英语+科普", "fallback": "https://search.bilibili.com/all?keyword=Shanghai+architecture+kids", "topic": "建筑" }
+        ],
+        "offlineNote": "需联网浏览",
+        "tags": ["建筑", "文化", "上海", "双语"],
+        "thinkingPrompts": [
+          "Which building in Shanghai do you think is the most interesting? Why?",
+          "How does the architecture of the Bund reflect Shanghai's history?"
+        ]
+      }
+    ]
+  },
+  "parentChild": {
+    "id": "parent-child",
+    "name": "亲子共创任务",
+    "icon": "👨‍👩‍👧",
+    "description": "「周末实验室」亲子模块，全部可免费打印、免费使用",
+    "color": "#00BCD4",
+    "items": [
+      {
+        "id": "easy-recipes",
+        "source": "英文简易食谱",
+        "sourceUrl": null,
+        "authority": "系统原创 + 公共领域免费素材",
+        "description": "英文学简易食谱，亲子共同制作，学习食材词汇和步骤表达",
+        "stageRange": [1, 6],
+        "type": "printable",
+        "links": [
+          { "label": "🥪 三明治制作", "url": null, "offline": true, "printable": "printable/recipe_sandwich.pdf" },
+          { "label": "🥗 水果沙拉", "url": null, "offline": true, "printable": "printable/recipe_fruit_salad.pdf" },
+          { "label": "🍪 简易饼干", "url": null, "offline": true, "printable": "printable/recipe_cookies.pdf" },
+          { "label": "🥤 奶昔制作", "url": null, "offline": true, "printable": "printable/recipe_smoothie.pdf" }
+        ],
+        "offlineNote": "可离线使用，系统内置模板",
+        "tags": ["食谱", "亲子", "动手", "可打印"],
+        "instructions": "在Sparky引导下，跟随英文食谱步骤，亲子共同完成制作"
+      },
+      {
+        "id": "science-experiments",
+        "source": "家庭科学小实验",
+        "sourceUrl": null,
+        "authority": "系统原创 + 公共领域免费素材",
+        "description": "家庭科学小实验步骤英文说明，边做实验边学英语",
+        "stageRange": [1, 6],
+        "type": "printable",
+        "links": [
+          { "label": "🌋 火山爆发实验", "url": null, "offline": true, "printable": "printable/experiment_volcano.pdf" },
+          { "label": "🌈 彩虹密度柱", "url": null, "offline": true, "printable": "printable/experiment_rainbow.pdf" },
+          { "label": "🫧 自制泡泡液", "url": null, "offline": true, "printable": "printable/experiment_bubbles.pdf" },
+          { "label": "🧲 磁铁探索", "url": null, "offline": true, "printable": "printable/experiment_magnet.pdf" }
+        ],
+        "offlineNote": "可离线使用，系统内置模板",
+        "tags": ["科学", "实验", "亲子", "可打印"],
+        "instructions": "在Sparky引导下，跟随英文实验步骤，亲子共同完成实验"
+      },
+      {
+        "id": "city-exploration",
+        "source": "城市探索任务卡",
+        "sourceUrl": null,
+        "authority": "系统原创 + 公共领域免费素材",
+        "description": "城市探索任务卡，用英语记录发现，培养观察力和表达能力",
+        "stageRange": [2, 6],
+        "type": "printable",
+        "links": [
+          { "label": "🏙️ 城市建筑探索卡", "url": null, "offline": true, "printable": "printable/explore_architecture.pdf" },
+          { "label": "🌳 公园自然探索卡", "url": null, "offline": true, "printable": "printable/explore_nature.pdf" },
+          { "label": "🛒 超市英语探索卡", "url": null, "offline": true, "printable": "printable/explore_supermarket.pdf" },
+          { "label": "🏛️ 博物馆探索卡", "url": null, "offline": true, "printable": "printable/explore_museum.pdf" }
+        ],
+        "offlineNote": "可离线使用，系统内置模板",
+        "tags": ["探索", "城市", "亲子", "可打印"],
+        "instructions": "带上任务卡，在城市中探索，用英语记录发现"
+      }
+    ]
+  },
+  "techTools": {
+    "id": "tech",
+    "name": "开源技术工具",
+    "icon": "🔧",
+    "description": "支撑系统功能实现，全部为开源/免费原生能力，无额外成本",
+    "color": "#607D8B",
+    "items": [
+      {
+        "id": "web-speech-api",
+        "source": "Web Speech API",
+        "sourceUrl": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API",
+        "authority": "Chrome、Safari等主流浏览器原生API",
+        "description": "实现口语跟读的语音识别、发音评分，无需对接第三方付费接口",
+        "stageRange": [1, 6],
+        "type": "tech",
+        "links": [],
+        "offlineNote": "部分浏览器支持离线语音识别，数据本地处理，隐私性强",
+        "tags": ["语音识别", "发音评分", "免费原生", "隐私保护"],
+        "status": "已集成",
+        "features": ["口语跟读评分", "逐词发音对比", "0-100分评分"]
+      },
+      {
+        "id": "lottie",
+        "source": "Lottie 动效库",
+        "sourceUrl": "https://airbnb.io/lottie/",
+        "authority": "开源动画库（Airbnb）",
+        "description": "实现角色、场景、徽章、特效的轻量化动画，保障页面流畅度",
+        "stageRange": [1, 6],
+        "type": "tech",
+        "links": [],
+        "offlineNote": "动画文件预缓存，离线可用",
+        "tags": ["动画", "开源", "轻量化", "高性能"],
+        "status": "已集成",
+        "features": ["Sparky动画", "徽章解锁特效", "场景过渡动画"]
+      },
+      {
+        "id": "html5-css3",
+        "source": "HTML5 + CSS3 技术栈",
+        "sourceUrl": null,
+        "authority": "通用开源Web技术",
+        "description": "构建跨端适配的前端页面，兼容iPad触控与PC端访问",
+        "stageRange": [1, 6],
+        "type": "tech",
+        "links": [],
+        "offlineNote": "纯前端技术，完全离线可用",
+        "tags": ["跨端", "响应式", "PWA", "离线"],
+        "status": "已集成",
+        "features": ["iPad触控适配", "PC端全功能", "PWA离线缓存", "Service Worker"]
+      }
+    ]
+  }
+}

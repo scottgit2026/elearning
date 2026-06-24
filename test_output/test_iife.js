@@ -1,0 +1,2 @@
+var code = '(function(g){var x={a:1};g.x=x;if(typeof document!=="undefined")document.addEventListener("x",function(){});})(typeof window!=="undefined"?window:global);';
+try { new Function(code); console.log('OK'); } catch(e) { console.log('FAIL: '+e.message); }

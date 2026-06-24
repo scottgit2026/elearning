@@ -1,0 +1,69 @@
+{
+  "name": "冒险岛 · 英语超前进阶学习系统",
+  "short_name": "冒险岛",
+  "description": "上海四年级优等生英语超前进阶学习系统",
+  "start_url": "/index.html",
+  "display": "standalone",
+  "display_override": ["standalone", "minimal-ui"],
+  "background_color": "#FFF8E7",
+  "theme_color": "#4CAF50",
+  "orientation": "any",
+  "lang": "zh-CN",
+  "dir": "ltr",
+  "scope": "/",
+  "id": "elite-english-adventure",
+  "categories": ["education", "kids"],
+  "prefer_related_applications": false,
+  "shortcuts": [
+    {
+      "name": "开始学习",
+      "short_name": "学习",
+      "description": "进入英语学习冒险",
+      "url": "/index.html",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Ccircle cx='48' cy='48' r='44' fill='%234CAF50'/%3E%3Cpolygon points='48,24 60,58 68,40 28,40 36,58' fill='%23FFF'/%3E%3C/svg%3E",
+          "sizes": "96x96"
+        }
+      ]
+    },
+    {
+      "name": "家长中心",
+      "short_name": "家长",
+      "description": "查看学习报告",
+      "url": "/parent.html",
+      "icons": [
+        {
+          "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 96'%3E%3Ccircle cx='48' cy='48' r='44' fill='%232196F3'/%3E%3Ccircle cx='48' cy='34' r='14' fill='%23FFF'/%3E%3Cellipse cx='48' cy='72' rx='24' ry='14' fill='%23FFF'/%3E%3C/svg%3E",
+          "sizes": "96x96"
+        }
+      ]
+    }
+  ],
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2387CEEB'/%3E%3Cstop offset='100%25' stop-color='%23FFF8E7'/%3E%3C/linearGradient%3E%3ClinearGradient id='mt' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2366BB6A'/%3E%3Cstop offset='100%25' stop-color='%232E7D32'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='192' height='192' rx='48' fill='url(%23bg)'/%3E%3Cpolygon points='96,24 180,170 12,170' fill='url(%23mt)'/%3E%3Ccircle cx='140' cy='56' r='18' fill='%23FFD54F'/%3E%3Cpolygon points='96,142 102,128 120,128 106,118 112,104 96,112 80,104 86,118 72,128 90,128' fill='%23FFC107'/%3E%3Crect x='48' y='100' width='5' height='56' rx='2' fill='%23795548'/%3E%3Cellipse cx='50' cy='100' rx='12' ry='5' fill='%2366BB6A' transform='rotate(-20,50,100)'/%3E%3Cellipse cx='50' cy='100' rx='12' ry='5' fill='%2366BB6A' transform='rotate(20,50,100)'/%3E%3Cellipse cx='50' cy='100' rx='12' ry='5' fill='%2381C784' transform='rotate(-50,50,100)'/%3E%3Cellipse cx='50' cy='100' rx='12' ry='5' fill='%2381C784' transform='rotate(50,50,100)'/%3E%3Cellipse cx='50' cy='100' rx='12' ry='5' fill='%23A5D6A7' transform='rotate(-80,50,100)'/%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2387CEEB'/%3E%3Cstop offset='100%25' stop-color='%23FFF8E7'/%3E%3C/linearGradient%3E%3ClinearGradient id='mt' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2366BB6A'/%3E%3Cstop offset='100%25' stop-color='%232E7D32'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='128' fill='url(%23bg)'/%3E%3Cpolygon points='256,64 480,450 32,450' fill='url(%23mt)'/%3E%3Ccircle cx='370' cy='150' r='48' fill='%23FFD54F'/%3E%3Cpolygon points='256,375 272,335 320,335 282,310 296,270 256,295 216,270 230,310 192,335 240,335' fill='%23FFC107'/%3E%3Crect x='128' y='260' width='14' height='150' rx='3' fill='%23795548'/%3E%3Cellipse cx='135' cy='260' rx='32' ry='14' fill='%2366BB6A' transform='rotate(-20,135,260)'/%3E%3Cellipse cx='135' cy='260' rx='32' ry='14' fill='%2366BB6A' transform='rotate(20,135,260)'/%3E%3Cellipse cx='135' cy='260' rx='32' ry='14' fill='%2381C784' transform='rotate(-50,135,260)'/%3E%3Cellipse cx='135' cy='260' rx='32' ry='14' fill='%2381C784' transform='rotate(50,135,260)'/%3E%3Cellipse cx='135' cy='260' rx='32' ry='14' fill='%23A5D6A7' transform='rotate(-80,135,260)'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2387CEEB'/%3E%3Cstop offset='100%25' stop-color='%23FFF8E7'/%3E%3C/linearGradient%3E%3ClinearGradient id='mt' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0%25' stop-color='%2366BB6A'/%3E%3Cstop offset='100%25' stop-color='%232E7D32'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='512' height='512' rx='128' fill='url(%23bg)'/%3E%3Cpolygon points='256,100 440,420 72,420' fill='url(%23mt)'/%3E%3Ccircle cx='360' cy='170' r='42' fill='%23FFD54F'/%3E%3Cpolygon points='256,365 270,330 312,330 280,310 292,272 256,294 220,272 232,310 200,330 242,330' fill='%23FFC107'/%3E%3Crect x='140' y='270' width='12' height='130' rx='3' fill='%23795548'/%3E%3Cellipse cx='146' cy='270' rx='28' ry='12' fill='%2366BB6A' transform='rotate(-20,146,270)'/%3E%3Cellipse cx='146' cy='270' rx='28' ry='12' fill='%2366BB6A' transform='rotate(20,146,270)'/%3E%3Cellipse cx='146' cy='270' rx='28' ry='12' fill='%2381C784' transform='rotate(-50,146,270)'/%3E%3Cellipse cx='146' cy='270' rx='28' ry='12' fill='%2381C784' transform='rotate(50,146,270)'/%3E%3Cellipse cx='146' cy='270' rx='28' ry='12' fill='%23A5D6A7' transform='rotate(-80,146,270)'/%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [],
+  "related_applications": [],
+  "iarc_rating_id": "",
+  "launch_handler": {
+    "client_mode": "navigate-existing"
+  }
+}

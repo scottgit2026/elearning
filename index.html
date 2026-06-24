@@ -1,0 +1,1101 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light" data-eye-protect="on" data-font-size="medium">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>冒险岛 · 英语超前进阶学习系统</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🐉</text></svg>">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#4CAF50">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="冒险岛">
+<link rel="stylesheet" href="css/style.css">
+
+<!-- 预加载关键数据文件 -->
+<link rel="preload" href="data/curriculum.json" as="fetch" crossorigin="anonymous">
+<link rel="preload" href="data/resources.json" as="fetch" crossorigin="anonymous">
+
+<!-- 关键 CSS 内联（减少首次渲染阻塞） -->
+<style>
+  /* 首屏骨架 */
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+  #app-loading { display: flex; align-items: center; justify-content: center; height: 100vh; flex-direction: column; }
+  #app-loading .spinner { width: 40px; height: 40px; border: 4px solid #e0e0e0; border-top-color: #2196F3; border-radius: 50%; animation: spin 0.8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  #app-loading p { margin-top: 16px; color: #666; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<!-- 加载占位 -->
+<div id="app-loading">
+  <div class="spinner"></div>
+  <p>冒险岛英语学习系统加载中...</p>
+</div>
+
+<!-- ==================== Sparky AI 伙伴（全局常驻） ==================== -->
+<div id="sparky-container" class="sparky-container">
+  <div id="sparky" class="sparky" title="点击抚摸 Sparky">
+    <div class="sparky-body">
+      <div class="sparky-eye left"></div>
+      <div class="sparky-eye right"></div>
+      <div class="sparky-mouth"></div>
+      <div class="sparky-wing left"></div>
+      <div class="sparky-wing right"></div>
+    </div>
+    <div class="sparky-tail"></div>
+  </div>
+  <div id="sparky-bubble" class="sparky-bubble hidden">
+    <p id="sparky-text"></p>
+  </div>
+</div>
+
+<!-- ==================== 家长知情同意弹窗（首次启动） ==================== -->
+<div class="consent-overlay hidden" id="consent-overlay">
+  <div class="consent-modal">
+    <div class="consent-header">
+      <span class="consent-icon">🐉</span>
+      <h2>欢迎来到冒险岛！</h2>
+    </div>
+    <div class="consent-content">
+      <p class="consent-intro">在开始学习之旅前，请家长和孩子一起阅读以下约定：</p>
+      <div class="consent-section">
+        <h3>📖 学习公约</h3>
+        <ul>
+          <li>每天学习时长由你自主安排，我们会在适当时刻温柔提醒</li>
+          <li>所有学习数据仅存储在本地设备，家长可自主管理云同步</li>
+          <li>遇到困难时，Sparky 会一直陪伴着你</li>
+          <li>奖励是你努力的见证，更重要的是学习本身的乐趣</li>
+        </ul>
+      </div>
+      <div class="consent-section">
+        <h3>🔒 隐私保护</h3>
+        <ul>
+          <li>我们不采集人脸、声纹、家庭住址等隐私信息</li>
+          <li>情绪感知仅基于学习行为数据，不涉及生物特征</li>
+          <li>回声广场内容采用先审后发机制</li>
+          <li>22:00 - 次日 7:00 系统自动进入休息模式</li>
+        </ul>
+      </div>
+      <div class="consent-section">
+        <h3>❤️ 家长须知</h3>
+        <ul>
+          <li>家长可在「家长监护中心」查看学习进展</li>
+          <li>激励健康度系统帮助保持奖励的积极作用</li>
+          <li>随时可在设置中调整各项功能</li>
+        </ul>
+      </div>
+      <label class="consent-checkbox">
+        <input type="checkbox" id="consent-understood">
+        <span>我已阅读并理解以上内容，愿意开启学习之旅</span>
+      </label>
+    </div>
+    <div class="consent-actions">
+      <button class="btn btn-primary btn-full" id="btn-consent-start" disabled>开始冒险 ✨</button>
+    </div>
+    <p class="consent-note">本约定遵循上海市教育数据安全管理相关规定</p>
+  </div>
+</div>
+
+<!-- ==================== App Shell ==================== -->
+<div class="app-shell">
+
+  <!-- 顶部导航栏 -->
+  <header class="app-header">
+    <button class="btn-icon" id="btn-sidebar-toggle" aria-label="菜单">
+      <svg width="28" height="28" viewBox="0 0 28 28"><rect x="4" y="6" width="20" height="2.5" rx="1.25"/><rect x="4" y="12.75" width="20" height="2.5" rx="1.25"/><rect x="4" y="19.5" width="20" height="2.5" rx="1.25"/></svg>
+    </button>
+    <div class="header-center">
+      <h1 class="app-title" id="header-title">冒险岛</h1>
+      <div class="resonance-indicator" id="resonance-dot" data-state="blue" title="学习状态"></div>
+    </div>
+    <div class="header-actions">
+      <div class="coin-display" id="coin-display">
+        <span class="coin-icon">🪙</span>
+        <span id="coin-count">100</span>
+      </div>
+      <button class="btn-icon" id="btn-mode-toggle" aria-label="切换模式" title="普通/专注模式切换">
+        <svg width="24" height="24" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2a10 10 0 0 1 0 20V2z" fill="currentColor" opacity="0.3"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- 主体：侧边栏 + 内容 -->
+  <div class="app-body">
+  <!-- 侧边栏导航 -->
+  <nav class="app-sidebar" id="sidebar">
+    <div class="sidebar-profile">
+      <div class="avatar-preview" id="sidebar-avatar">🧒</div>
+      <div class="sidebar-nickname" id="sidebar-nickname">小探险家</div>
+      <div class="sidebar-stage">阶段 <span id="sidebar-stage">1</span>/6</div>
+    </div>
+    <ul class="sidebar-nav">
+      <li class="nav-item active" data-view="map"><span class="nav-icon">🗺️</span><span>冒险地图</span></li>
+      <li class="nav-item" data-view="training"><span class="nav-icon">⚔️</span><span>能力训练场</span></li>
+      <li class="nav-item" data-view="thinking"><span class="nav-icon">💡</span><span>思辨工坊</span></li>
+      <li class="nav-item" data-view="metacog"><span class="nav-icon">🧠</span><span>策略反思</span></li>
+      <li class="nav-item" data-view="gems"><span class="nav-icon">💎</span><span>宝石矿场</span></li>
+      <li class="nav-item" data-view="wishes"><span class="nav-icon">🎁</span><span>心愿兑换</span></li>
+      <li class="nav-item" data-view="badges"><span class="nav-icon">🏅</span><span>成就徽章</span><span class="badge-dot" id="badge-dot" style="display:none;width:8px;height:8px;background:#ff4757;border-radius:50%;margin-left:6px;animation:pulse 1.5s ease-in-out infinite;"></span></li>
+      <li class="nav-item" data-view="passport"><span class="nav-icon">🌍</span><span>国际通行证</span></li>
+      <li class="nav-item" data-view="settings"><span class="nav-icon">⚙️</span><span>设置</span></li>
+      <li class="nav-item" data-view="wrongbook"><span class="nav-icon">📚</span><span>错题本</span></li>
+      <li class="nav-item" data-view="garden"><span class="nav-icon">🌻</span><span>花园</span></li>
+      <li class="nav-item" data-view="diagnostic"><span class="nav-icon">📊</span><span>诊断</span></li>
+      <li class="nav-item" data-view="quiz"><span class="nav-icon">📝</span><span>测验</span></li>
+      <li class="nav-item" data-view="resources"><span class="nav-icon">🎒</span><span>资源中心</span></li>
+    </ul>
+  </nav>
+
+  <!-- 侧边栏遮罩 -->
+  <div class="sidebar-overlay" id="sidebar-overlay"></div>
+
+  <!-- 主内容区域 -->
+  <main class="app-main" id="main-content">
+
+    <!-- ========== 视图：冒险地图 ========== -->
+    <section class="view active" id="view-map">
+      <div class="map-container">
+        <div class="map-stage-indicator">
+          <div class="stage-progress-bar">
+            <div class="stage-progress-fill" id="stage-progress-fill" style="width: 20%"></div>
+          </div>
+          <span class="stage-label" id="stage-label">第一阶段 · 魔法森林</span>
+        </div>
+        <div class="map-grid" id="map-grid">
+          <!-- JS 动态生成 24 张地图节点 -->
+        </div>
+        <div class="map-legend">
+          <span class="legend-item"><span class="legend-dot locked"></span> 未解锁</span>
+          <span class="legend-item"><span class="legend-dot current"></span> 当前</span>
+          <span class="legend-item"><span class="legend-dot completed"></span> 已完成</span>
+        </div>
+      </div>
+
+      <!-- 成长展示：灯塔 -->
+      <div class="lighthouse-section" id="lighthouse-section">
+        <h3 class="section-title">🏮 远方灯塔</h3>
+        <div class="lighthouse-beam"></div>
+        <div class="milestone-cards" id="milestone-cards">
+          <div class="milestone-card">
+            <div class="milestone-icon">🌟</div>
+            <p>某位小探险家刚刚解锁了「丛林探险家」徽章！</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 回声广场（普通模式） -->
+      <div class="echo-square-section" id="echo-square-section">
+        <h3 class="section-title">🔔 回声广场</h3>
+        <p class="echo-intro">看看其他小探险家的思考，也许能给你启发~</p>
+        <div class="echo-cards" id="echo-cards">
+          <!-- JS 动态生成 -->
+        </div>
+        <button class="btn btn-small btn-outline" id="btn-open-echo">📮 查看更多火花</button>
+      </div>
+
+      <!-- 激励健康度面板 -->
+      <div class="motivation-health-panel hidden" id="motivation-health-panel">
+        <h3 class="section-title">❤️ 激励健康度</h3>
+        <div class="health-rating-display" id="health-rating-display">
+          <span class="health-rating-badge">A</span>
+          <span class="health-label">激励状态良好</span>
+        </div>
+        <div class="health-chart" id="health-chart">
+          <!-- CSS 柱状图显示奖励分布 -->
+        </div>
+        <div class="health-suggestions" id="health-suggestions">
+          <!-- 优化建议 -->
+        </div>
+      </div>
+
+      <!-- 每日一句 -->
+      <div class="daily-quote-section" id="daily-quote-section">
+        <div class="daily-quote-card">
+          <span class="quote-icon">📜</span>
+          <p class="quote-text" id="daily-quote-text">"The beautiful thing about learning is that no one can take it away from you."</p>
+          <p class="quote-translation" id="daily-quote-translation">学习的魅力在于，没有人能夺走你学到的东西。</p>
+        </div>
+      </div>
+
+      <!-- 7天快速上手引导 -->
+      <div class="quickstart-panel" id="quickstart-panel">
+        <h3 class="section-title">🎯 新手探险指南</h3>
+        <div class="quickstart-progress">
+          <span id="quickstart-day-label">第 1 天</span>
+          <div class="quickstart-progress-bar"><div class="quickstart-progress-fill" id="quickstart-progress-fill" style="width: 14%"></div></div>
+          <span id="quickstart-progress-text">1/7</span>
+        </div>
+        <div class="quickstart-tasks" id="quickstart-tasks">
+        </div>
+      </div>
+
+      <!-- 学习仪表盘 -->
+      <div class="dashboard-panel" id="dashboard-panel">
+        <h3 class="section-title">📊 学习仪表盘</h3>
+        <div class="dashboard-grid" id="dashboard-grid">
+          <div class="dashboard-card">
+            <span class="dashboard-icon">🔥</span>
+            <span class="dashboard-value" id="dash-streak">3</span>
+            <span class="dashboard-label">连续学习天数</span>
+          </div>
+          <div class="dashboard-card">
+            <span class="dashboard-icon">⏱️</span>
+            <span class="dashboard-value" id="dash-minutes">25</span>
+            <span class="dashboard-label">今日学习分钟</span>
+          </div>
+          <div class="dashboard-card">
+            <span class="dashboard-icon">📖</span>
+            <span class="dashboard-value" id="dash-wpm">--</span>
+            <span class="dashboard-label">阅读速度(WPM)</span>
+          </div>
+          <div class="dashboard-card">
+            <span class="dashboard-icon">💎</span>
+            <span class="dashboard-value" id="dash-gems">3</span>
+            <span class="dashboard-label">待打磨宝石</span>
+          </div>
+        </div>
+        <div class="dashboard-chart" id="dashboard-chart">
+        </div>
+        <div class="dash-resource-usage" id="dash-resource-usage"></div>
+      </div>
+
+      <!-- 智慧之树（专注模式） -->
+      <div class="wisdom-tree-section hidden" id="wisdom-tree-section">
+        <h3 class="section-title">🌳 智慧之树</h3>
+        <div class="wisdom-tree-scene" id="wisdom-tree">
+          <div class="tree-roots" id="tree-roots"></div>
+          <div class="tree-trunk"></div>
+          <div class="tree-branches" id="tree-branches"></div>
+          <div class="tree-leaves" id="tree-leaves"></div>
+          <div class="tree-effects" id="tree-effects"></div>
+        </div>
+        <div class="tree-legend">
+          <div class="tree-legend-item"><span class="tree-dot roots"></span> 知识之根</div>
+          <div class="tree-legend-item"><span class="tree-dot branches"></span> 思辨之枝</div>
+          <div class="tree-legend-item"><span class="tree-dot leaves"></span> 策略之叶</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图：能力训练场 ========== -->
+    <section class="view" id="view-training">
+      <div class="training-tabs">
+        <button class="training-tab active" data-module="listening">🎧 听力</button>
+        <button class="training-tab" data-module="speaking">🗣️ 口语</button>
+        <button class="training-tab" data-module="reading">📖 阅读</button>
+        <button class="training-tab" data-module="writing">✍️ 写作</button>
+        <button class="training-tab" data-module="dictation">📝 默写</button>
+      </div>
+      <div class="training-content" id="training-content">
+        <!-- 听力训练 -->
+        <div class="training-module active" id="module-listening">
+          <div class="exercise-card">
+            <div class="exercise-header">
+              <span class="exercise-tag">精听训练</span>
+              <span class="exercise-source">沪教版 4A Unit 1</span>
+            </div>
+            <div class="audio-player">
+              <button class="btn-play" id="btn-play-audio">▶ 播放音频</button>
+              <div class="audio-progress"><div class="audio-progress-fill" style="width: 0%"></div></div>
+              <span class="audio-time">00:00 / 01:30</span>
+            </div>
+            <div class="exercise-question">
+              <p class="question-text" id="listening-question">What does Tom want to do after school?</p>
+            </div>
+            <div class="exercise-options" id="listening-options">
+              <button class="option-btn" data-correct="false">Play basketball</button>
+              <button class="option-btn" data-correct="true">Go to the library</button>
+              <button class="option-btn" data-correct="false">Visit his grandma</button>
+            </div>
+            <!-- 思辨嵌入 -->
+            <div class="thinking-prompt">
+              <p class="thinking-question">💡 Why do you think Tom made that choice?</p>
+              <textarea class="thinking-input" placeholder="写下你的想法..."></textarea>
+              <button class="btn btn-small btn-primary">提交火花</button>
+            </div>
+          </div>
+        </div>
+        <!-- 口语训练 -->
+        <div class="training-module" id="module-speaking">
+          <div class="exercise-card">
+            <div class="exercise-header">
+              <span class="exercise-tag">影子跟读</span>
+            </div>
+            <p class="model-text" id="model-sentence">"I enjoy reading books about space exploration."</p>
+            <div class="recording-area">
+              <button class="btn-record" id="btn-record">🎤 开始跟读</button>
+              <div class="recording-wave" id="recording-wave"></div>
+            </div>
+            <div class="pronunciation-feedback" id="pronunciation-feedback">
+              <span class="feedback-word good">enjoy</span>
+              <span class="feedback-word good">reading</span>
+              <span class="feedback-word improve">exploration</span>
+            </div>
+            <!-- 思辨：观点辩论 -->
+            <div class="debate-section">
+              <p class="debate-question">🤔 你觉得探索太空重要吗？请说出至少1个理由。</p>
+              <div class="debate-options">
+                <button class="debate-btn">重要</button>
+                <button class="debate-btn">不太重要</button>
+              </div>
+              <textarea class="debate-reason" placeholder="因为..."></textarea>
+            </div>
+          </div>
+        </div>
+        <!-- 阅读训练 -->
+        <div class="training-module" id="module-reading">
+          <div class="exercise-card">
+            <div class="exercise-header">
+              <span class="exercise-tag">精读 · 非虚构</span>
+              <span class="exercise-source">National Geographic Kids</span>
+              <span class="credit-badge">🌍 地理启蒙学分</span>
+            </div>
+            <div class="reading-passage">
+              <h4>Penguins in Antarctica</h4>
+              <p>Emperor penguins live in the coldest place on Earth — Antarctica. They can grow up to 1.2 meters tall and weigh up to 45 kilograms. Unlike most birds, emperor penguins cannot fly, but they are excellent swimmers...</p>
+            </div>
+            <!-- 阅读圈四步法 -->
+            <div class="reading-circle">
+              <div class="circle-step active">1. 预测情节</div>
+              <div class="circle-step">2. 归纳主旨</div>
+              <div class="circle-step">3. 对比文化</div>
+              <div class="circle-step">4. 批判评价</div>
+            </div>
+            <div class="circle-content" id="circle-content">
+              <p class="circle-question">在阅读之前，猜猜看企鹅为什么不会飞？</p>
+              <textarea placeholder="写下你的预测..."></textarea>
+              <button class="btn btn-small btn-primary">提交</button>
+            </div>
+          </div>
+        </div>
+        <!-- 写作训练 -->
+        <div class="training-module" id="module-writing">
+          <div class="exercise-card">
+            <div class="exercise-header"><span class="exercise-tag">段落写作</span></div>
+            <div class="writing-template">
+              <h4>思维导图辅助</h4>
+              <div class="mindmap">
+                <div class="mindmap-node center">My Weekend</div>
+                <div class="mindmap-branch">
+                  <div class="mindmap-node">开始</div>
+                  <div class="mindmap-node">经过</div>
+                  <div class="mindmap-node">结果</div>
+                  <div class="mindmap-node">观点</div>
+                </div>
+              </div>
+            </div>
+            <div class="writing-area">
+              <textarea class="writing-input" placeholder="开始写作吧..." rows="6"></textarea>
+            </div>
+            <div class="writing-feedback" id="writing-feedback">
+              <span class="star lit">⭐</span><span class="star lit">⭐</span><span class="star dim">⭐</span>
+              <p class="feedback-hint">写得很棒！试试加上更多细节描述</p>
+            </div>
+            <button class="btn btn-small btn-outline">🖨️ 打印模板</button>
+          </div>
+        </div>
+        <!-- 默写训练 -->
+        <div class="training-module" id="module-dictation">
+          <div class="exercise-card">
+            <div class="exercise-header"><span class="exercise-tag">听音写词</span></div>
+            <div class="dictation-audio">
+              <button class="btn-play-small">🔊 播放单词</button>
+              <span class="repeat-hint">可重复播放 3 次</span>
+            </div>
+            <div class="dictation-input-area">
+              <input type="text" class="dictation-input" placeholder="输入你听到的单词" id="dictation-input">
+              <button class="btn btn-small btn-primary">确认</button>
+            </div>
+            <!-- 单词归类 -->
+            <div class="word-sort-section">
+              <p class="sort-question">🧩 将以下单词归类：beautiful, happy, elephant, teacher</p>
+              <div class="sort-zones">
+                <div class="sort-zone" data-category="adjectives">形容词</div>
+                <div class="sort-zone" data-category="nouns">名词</div>
+              </div>
+              <div class="sort-words" id="sort-words">
+                <span class="sort-word" draggable="true">beautiful</span>
+                <span class="sort-word" draggable="true">happy</span>
+                <span class="sort-word" draggable="true">elephant</span>
+                <span class="sort-word" draggable="true">teacher</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图：思辨工坊 ========== -->
+    <section class="view" id="view-thinking">
+      <div class="thinking-header">
+        <h2>💡 思辨工坊</h2>
+        <div class="spark-level-badge" id="spark-level-badge">当前层级：L2 因果推理</div>
+      </div>
+      <!-- 六级成长路径 -->
+      <div class="thinking-path" id="thinking-path">
+        <div class="path-level" data-level="1"><div class="level-icon">🔍</div><span>L1 事实提取</span><div class="level-status done">✓</div></div>
+        <div class="path-connector done"></div>
+        <div class="path-level active" data-level="2"><div class="level-icon">🧱</div><span>L2 因果推理</span><div class="level-status current">▶</div></div>
+        <div class="path-connector"></div>
+        <div class="path-level" data-level="3"><div class="level-icon">📋</div><span>L3 归纳总结</span><div class="level-status locked">🔒</div></div>
+        <div class="path-connector"></div>
+        <div class="path-level" data-level="4"><div class="level-icon">⚖️</div><span>L4 对比辨析</span><div class="level-status locked">🔒</div></div>
+        <div class="path-connector"></div>
+        <div class="path-level" data-level="5"><div class="level-icon">💬</div><span>L5 批判表达</span><div class="level-status locked">🔒</div></div>
+        <div class="path-connector"></div>
+        <div class="path-level" data-level="6"><div class="level-icon">🚀</div><span>L6 假设创新</span><div class="level-status locked">🔒</div></div>
+      </div>
+      <!-- 当前层级练习 -->
+      <div class="thinking-exercise" id="thinking-exercise">
+        <h3>砖块理由框 · 因果推理练习</h3>
+        <div class="brick-reasoning">
+          <div class="brick-event">🌧️ 今天下雨了</div>
+          <div class="brick-arrow">→</div>
+          <div class="brick-reason">体育课改在室内上</div>
+        </div>
+        <p class="brick-question">你能想到还有哪些原因会导致体育课改在室内？</p>
+        <div class="brick-inputs" id="brick-inputs">
+          <input type="text" class="brick-input" placeholder="原因 1">
+          <input type="text" class="brick-input" placeholder="原因 2">
+          <input type="text" class="brick-input" placeholder="原因 3">
+        </div>
+        <!-- L2 增强：反例挑战 -->
+        <div class="counter-example-challenge" id="counter-challenge">
+          <p class="challenge-title">🧠 反例挑战</p>
+          <p class="challenge-question">有没有哪些情况，即使下雨了，体育课也不会改在室内？</p>
+          <textarea class="challenge-input" placeholder="我想到了..."></textarea>
+          <button class="btn btn-small btn-outline">提交反例</button>
+        </div>
+        <button class="btn btn-primary" id="btn-submit-spark">✨ 提交火花</button>
+        <div class="spark-result" id="spark-result">
+          <div class="spark-stars">
+            <span class="spark-star">⭐</span><span class="spark-star dim">⭐</span><span class="spark-star dim">⭐</span>
+          </div>
+          <p class="spark-comment">有明确观点！试着补充理由让火花更亮吧</p>
+          <button class="btn btn-small btn-outline" id="btn-echo-share">📮 匿名投稿至回声广场</button>
+        </div>
+      </div>
+      <!-- L1 增强：高亮标记工具 -->
+      <div class="highlight-tool" id="highlight-tool">
+        <h3>🔍 事实提取 · 高亮标记</h3>
+        <div class="highlight-toolbar">
+          <button class="hl-btn hl-fact" data-type="fact">🟡 事实</button>
+          <button class="hl-btn hl-opinion" data-type="opinion">🟢 观点</button>
+          <button class="hl-btn hl-reason" data-type="reason">🔵 原因</button>
+          <button class="hl-btn hl-reset">↺ 重置</button>
+        </div>
+        <div class="highlight-passage" id="highlight-passage">
+          <p>Penguins live in Antarctica, the coldest place on Earth. They are amazing birds. I think penguins are the most interesting animals in the world. They cannot fly, but they are excellent swimmers because their wings evolved into flippers.</p>
+        </div>
+        <div class="highlight-analysis">
+          <div class="hl-group"><span class="hl-dot fact"></span> 事实: <span id="hl-fact-count">0</span></div>
+          <div class="hl-group"><span class="hl-dot opinion"></span> 观点: <span id="hl-opinion-count">0</span></div>
+          <div class="hl-group"><span class="hl-dot reason"></span> 原因: <span id="hl-reason-count">0</span></div>
+        </div>
+      </div>
+      <!-- L3 增强：AI参考导图 -->
+      <div class="reference-mindmap" id="reference-mindmap">
+        <h3>📋 参考导图 · 归纳总结</h3>
+        <div class="ref-mindmap-container">
+          <div class="ref-mindmap-node center">⭐ 核心主题</div>
+          <div class="ref-mindmap-branch">
+            <div class="ref-mindmap-node">事实 1</div>
+            <div class="ref-mindmap-node">事实 2</div>
+            <div class="ref-mindmap-node">事实 3</div>
+          </div>
+          <div class="ref-mindmap-branch">
+            <div class="ref-mindmap-node conclusion">结论</div>
+          </div>
+        </div>
+        <p class="ref-mindmap-hint">💡 试试用三指归纳法：<strong>主旨</strong> + <strong>事实1</strong> + <strong>事实2</strong></p>
+      </div>
+      <!-- 维恩图模板 -->
+      <div class="venn-template" id="venn-template">
+        <h3>维恩图 · 对比辨析 (L4)</h3>
+        <div class="venn-diagram">
+          <div class="venn-circle left"><h4>企鹅</h4><div class="venn-content" contenteditable="true">不会飞<br>生活在南极</div></div>
+          <div class="venn-circle right"><h4>老鹰</h4><div class="venn-content" contenteditable="true">会飞<br>生活在山上</div></div>
+          <div class="venn-overlap"><h4>共同点</h4><div class="venn-content" contenteditable="true">都是鸟类</div></div>
+        </div>
+      </div>
+      <!-- 思辨成长档案 -->
+      <div class="spark-archive" id="spark-archive">
+        <h3>📊 思辨成长档案</h3>
+        <div class="spark-timeline" id="spark-timeline">
+          <!-- JS 动态生成 -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图：策略反思（元认知） ========== -->
+    <section class="view" id="view-metacog">
+      <div class="metacog-header">
+        <h2>🧠 策略反思站</h2>
+        <p class="metacog-subtitle">每日一思，让学习更聪明</p>
+      </div>
+      <!-- 每日反思 -->
+      <div class="daily-reflection" id="daily-reflection">
+        <div class="reflection-card">
+          <div class="reflection-question">
+            <span class="question-number">1/3</span>
+            <p>今天哪个任务最有挑战？</p>
+            <div class="reflection-options">
+              <button class="reflection-option" data-value="listening">🎧 听力</button>
+              <button class="reflection-option" data-value="speaking">🗣️ 口语</button>
+              <button class="reflection-option" data-value="reading">📖 阅读</button>
+              <button class="reflection-option" data-value="writing">✍️ 写作</button>
+              <button class="reflection-option" data-value="dictation">📝 默写</button>
+            </div>
+          </div>
+          <div class="reflection-question">
+            <span class="question-number">2/3</span>
+            <p>你是怎么克服的？</p>
+            <div class="reflection-options">
+              <button class="reflection-option" data-value="dictionary">📚 查词典</button>
+              <button class="reflection-option" data-value="repeat">🔁 反复听</button>
+              <button class="reflection-option" data-value="ask_sparky">🐉 问 Sparky</button>
+              <button class="reflection-option" data-value="guess">🤔 猜意思</button>
+              <button class="reflection-option" data-value="skip">⏭️ 暂时跳过</button>
+            </div>
+          </div>
+          <div class="reflection-question">
+            <span class="question-number">3/3</span>
+            <p>明天想尝试什么新方法？</p>
+            <input type="text" class="reflection-input" placeholder="一句话即可，也可以跳过...">
+          </div>
+          <div class="reflection-actions">
+            <button class="btn btn-small btn-ghost" id="btn-skip-reflection">跳过</button>
+            <button class="btn btn-primary" id="btn-save-reflection">💾 保存反思</button>
+          </div>
+        </div>
+      </div>
+      <!-- 策略博物馆 -->
+      <div class="strategy-museum" id="strategy-museum">
+        <h3>🏛️ 策略博物馆</h3>
+        <div class="museum-filter">
+          <button class="museum-filter-btn active" data-filter="all">全部</button>
+          <button class="museum-filter-btn" data-filter="listening">听力</button>
+          <button class="museum-filter-btn" data-filter="reading">阅读</button>
+          <button class="museum-filter-btn" data-filter="writing">写作</button>
+        </div>
+        <div class="museum-cards" id="museum-cards">
+          <!-- JS 动态生成 -->
+        </div>
+        <div class="strategy-suggestion hidden" id="strategy-suggestion">
+          <p>💡 你上次用了 <strong id="suggested-strategy">反复听</strong> 的方法，要不要试试？</p>
+        </div>
+      </div>
+      <!-- 周学习契约 -->
+      <div class="weekly-contract" id="weekly-contract">
+        <h3>📜 本周学习契约</h3>
+        <div class="contract-card" id="contract-card">
+          <div class="contract-goal">
+            <p class="contract-label">本周挑战目标</p>
+            <p class="contract-target" id="contract-target">完成 5 次阅读训练</p>
+          </div>
+          <div class="contract-signature">
+            <input type="text" class="contract-name-input" placeholder="签上你的名字" id="contract-name">
+            <button class="btn btn-primary" id="btn-sign-contract">✍️ 签约</button>
+          </div>
+          <div class="contract-status" id="contract-status">
+            <div class="contract-progress-bar"><div class="contract-progress-fill" style="width: 60%"></div></div>
+            <span class="contract-progress-text">3/5 已完成</span>
+          </div>
+          <button class="btn btn-small btn-outline" id="btn-contract-poster">📸 生成契约海报</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图：宝石矿场（错题本）========== -->
+    <section class="view" id="view-gems">
+      <div class="gems-header">
+        <h2>💎 宝石矿场</h2>
+        <div class="gem-stats">
+          <span>待打磨：<strong id="gem-unpolished-count">3</strong></span>
+          <span>已打磨：<strong id="gem-polished-count">2</strong></span>
+        </div>
+      </div>
+      <div class="gem-filters">
+        <button class="gem-filter-btn active" data-filter="all">全部</button>
+        <button class="gem-filter-btn" data-filter="listening">听力</button>
+        <button class="gem-filter-btn" data-filter="reading">阅读</button>
+        <button class="gem-filter-btn" data-filter="writing">写作</button>
+        <button class="gem-filter-btn" data-filter="dictation">默写</button>
+      </div>
+      <div class="gem-grid" id="gem-grid">
+        <!-- JS 动态生成 -->
+      </div>
+      <button class="btn btn-primary btn-full" id="btn-polish-all">✨ 一键打磨今日宝石</button>
+      <!-- 宝石打磨弹窗 -->
+      <div class="gem-polish-modal hidden" id="gem-polish-modal">
+        <div class="gem-polish-content">
+          <div class="gem-animation" id="gem-animation"></div>
+          <p class="gem-question" id="gem-question"></p>
+          <div class="gem-answer-area">
+            <input type="text" class="gem-answer-input" id="gem-answer-input" placeholder="输入你的答案">
+            <button class="btn btn-primary" id="btn-submit-gem">确认</button>
+          </div>
+          <p class="gem-hint" id="gem-hint"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图：心愿兑换所 ========== -->
+    <section class="view" id="view-wishes">
+      <div class="wishes-header">
+        <h2>🎁 心愿兑换所</h2>
+        <div class="wish-coin-balance">
+          <span class="coin-icon-large">🪙</span>
+          <span class="coin-amount" id="wish-coin-amount">100</span>
+          <span class="coin-label">智慧金币</span>
+        </div>
+        <div class="motivation-health" id="motivation-health" data-rating="A">
+          <span class="health-label">激励状态</span>
+          <span class="health-rating">A</span>
+        </div>
+      </div>
+      <div class="wish-list" id="wish-list">
+        <!-- JS 动态生成心愿卡片 -->
+      </div>
+      <!-- 兑换成功弹窗 -->
+      <div class="wish-success-modal hidden" id="wish-success-modal">
+        <div class="wish-success-content">
+          <div class="confetti-container"></div>
+          <h3>🎉 愿望成真！</h3>
+          <p id="wish-success-text"></p>
+          <button class="btn btn-primary" id="btn-wish-poster">📸 生成纪念海报</button>
+          <button class="btn btn-ghost" id="btn-wish-close">关闭</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图：成就徽章 ========== -->
+    <section class="view" id="view-badges">
+      <h2>🏅 成就徽章</h2>
+      <div class="badge-categories">
+        <div class="badge-category">
+          <h3>💪 坚持类</h3>
+          <div class="badge-grid" id="badge-persistence"></div>
+        </div>
+        <div class="badge-category">
+          <h3>⚡ 能力类</h3>
+          <div class="badge-grid" id="badge-ability"></div>
+        </div>
+        <div class="badge-category">
+          <h3>🤝 思维合作类</h3>
+          <div class="badge-grid" id="badge-thinking"></div>
+        </div>
+        <div class="badge-category">
+          <h3>🧠 元认知类</h3>
+          <div class="badge-grid" id="badge-metacog"></div>
+        </div>
+      </div>
+      <!-- 徽章解锁弹窗 -->
+      <div class="badge-unlock-modal hidden" id="badge-unlock-modal">
+        <div class="badge-unlock-content">
+          <div class="badge-glow-animation"></div>
+          <div class="badge-icon-large" id="unlock-badge-icon">🏅</div>
+          <h3 id="unlock-badge-name">连胜王者</h3>
+          <p id="unlock-badge-desc"></p>
+          <button class="btn btn-primary" id="btn-badge-close">太棒了！</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图：国际通行证 ========== -->
+    <section class="view" id="view-passport">
+      <h2>🌍 国际通行证</h2>
+      <div class="passport-intro">
+        <p>通过 KET 彩蛋题收集通行证碎片，解锁国际冒险岛！</p>
+      </div>
+      <div class="passport-fragments" id="passport-fragments">
+        <div class="fragment" data-id="1"><span>🧩</span><p>词汇碎片</p></div>
+        <div class="fragment collected" data-id="2"><span>🧩</span><p>听力碎片</p></div>
+        <div class="fragment" data-id="3"><span>🧩</span><p>阅读碎片</p></div>
+        <div class="fragment collected" data-id="4"><span>🧩</span><p>口语碎片</p></div>
+        <div class="fragment" data-id="5"><span>🧩</span><p>写作碎片</p></div>
+      </div>
+      <div class="passport-progress">
+        <div class="passport-progress-bar"><div class="passport-progress-fill" id="passport-progress-fill" style="width: 40%"></div></div>
+        <span id="passport-progress-text">2/5 碎片已收集</span>
+      </div>
+      <div class="ket-easter-eggs">
+        <h3>🥚 今日 KET 彩蛋题</h3>
+        <div class="easter-egg-card">
+          <p class="easter-egg-question">Which word means "very big"?</p>
+          <div class="easter-egg-options">
+            <button class="option-btn" data-correct="false">tiny</button>
+            <button class="option-btn" data-correct="true">enormous</button>
+            <button class="option-btn" data-correct="false">small</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图：错题本 ========== -->
+    <section class="view" id="view-wrongbook">
+      <h2>📚 错题本</h2>
+      <div class="wrong-answer-panel" id="wrong-answer-panel">
+        <div class="panel-header">
+          <div class="panel-title">🤖 AI 错题复习</div>
+          <button class="btn btn-small btn-outline" id="btn-clear-wrongbook">清空错题本</button>
+        </div>
+        <div class="wrong-answer-stats" id="wrong-answer-stats">
+          <span class="stat-badge active">📚 复习中: <span id="wa-active">0</span></span>
+          <span class="stat-badge due">⏰ 待复习: <span id="wa-due">0</span></span>
+          <span class="stat-badge mastered">✅ 已掌握: <span id="wa-mastered">0</span></span>
+        </div>
+        <div id="wrong-answer-list">
+          <div class="empty-state">
+            <div class="icon">📝</div>
+            <p>还没有错题记录</p>
+            <p style="font-size:11px;">完成训练后，答错的题目会自动出现在这里</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图：诊断 ========== -->
+    <section class="view" id="view-diagnostic">
+      <h2>📊 能力诊断</h2>
+      <div class="diagnostic-panel" id="diagnostic-panel">
+        <div class="diagnostic-info">
+          <p>启动诊断引擎，评估你的英语能力五维雷达图。</p>
+          <div class="diagnostic-dimensions" id="diagnostic-dimensions">
+            <div class="dimension-item"><span>🎧 听力</span><div class="dim-bar"><div class="dim-fill" id="dim-hearing" style="width:0%"></div></div></div>
+            <div class="dimension-item"><span>🗣️ 口语</span><div class="dim-bar"><div class="dim-fill" id="dim-speaking" style="width:0%"></div></div></div>
+            <div class="dimension-item"><span>📖 阅读</span><div class="dim-bar"><div class="dim-fill" id="dim-reading" style="width:0%"></div></div></div>
+            <div class="dimension-item"><span>✍️ 写作</span><div class="dim-bar"><div class="dim-fill" id="dim-writing" style="width:0%"></div></div></div>
+            <div class="dimension-item"><span>📝 默写</span><div class="dim-bar"><div class="dim-fill" id="dim-dictation" style="width:0%"></div></div></div>
+          </div>
+          <button class="btn-primary" id="btn-start-diagnostic" onclick="App.startDiagnostic()">🔍 开始诊断</button>
+        </div>
+        <div class="diagnostic-result" id="diagnostic-result" style="display:none;">
+          <h3>诊断结果</h3>
+          <div class="radar-container" id="radar-container"></div>
+          <div class="diagnostic-suggestions" id="diagnostic-suggestions"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图：错题花园 ========== -->
+    <section class="view" id="view-garden">
+      <h2>🌻 错题花园</h2>
+      <div class="garden-container" id="garden-container">
+        <div class="garden-grid" id="garden-grid">
+          <!-- JS 动态渲染花园植物 -->
+        </div>
+        <div class="garden-empty" id="garden-empty" style="display:none;">
+          <div class="empty-state">
+            <span style="font-size:48px;">🌱</span>
+            <p>还没有种子，做错题可以种下种子哦！</p>
+            <button class="btn-primary" onclick="App.switchView('training')" style="margin-top:12px;">🎯 去做几道题吧</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图：测验 ========== -->
+    <section class="view" id="view-quiz">
+      <h2>📝 知识测验</h2>
+      <div class="quiz-container" id="quiz-container">
+        <div class="quiz-info">
+          <p>快速测验，检验你的学习成果！</p>
+        </div>
+        <div class="quiz-questions" id="quiz-questions">
+          <!-- JS 动态渲染题目 -->
+        </div>
+        <div class="quiz-result" id="quiz-result" style="display:none;">
+          <div class="quiz-score" id="quiz-score"></div>
+          <div class="quiz-feedback" id="quiz-feedback"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图：设置 ========== -->
+    <section class="view" id="view-settings">
+      <h2>⚙️ 设置</h2>
+      <div class="settings-group">
+        <h3>学习模式</h3>
+        <div class="setting-item">
+          <span>当前模式</span>
+          <button class="btn btn-small btn-outline" id="btn-switch-mode">普通模式（灯塔+回声）</button>
+        </div>
+        <div class="setting-item">
+          <span>模式说明</span>
+          <p class="setting-desc">普通模式：可查看匿名同龄人成就和思考；专注模式：只看智慧之树，无外部参照。切换无任何负面提示。</p>
+        </div>
+      </div>
+      <div class="settings-group">
+        <h3>显示设置</h3>
+        <div class="setting-item">
+          <span>深色模式</span>
+          <label class="toggle-switch"><input type="checkbox" id="toggle-dark"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="setting-item">
+          <span>护眼模式</span>
+          <label class="toggle-switch"><input type="checkbox" id="toggle-eye" checked><span class="toggle-slider"></span></label>
+        </div>
+        <div class="setting-item">
+          <span>字体大小</span>
+          <div class="font-size-controls">
+            <button class="btn-font-size" data-size="small">小</button>
+            <button class="btn-font-size active" data-size="medium">中</button>
+            <button class="btn-font-size" data-size="large">大</button>
+          </div>
+        </div>
+        <div class="setting-item">
+          <span>沉浸式刷题</span>
+          <button class="immersive-btn" onclick="App.toggleImmersive()">切换沉浸式</button>
+        </div>
+        <div class="setting-item">
+          <span>番茄钟</span>
+          <button class="immersive-btn" onclick="document.getElementById('pomodoroOverlay').style.display='flex';App.startPomodoro();">启动番茄钟</button>
+        </div>
+      </div>
+      <div class="settings-group">
+        <h3>数据管理</h3>
+        <div class="setting-item">
+          <span>云同步</span>
+          <label class="toggle-switch"><input type="checkbox" id="toggle-cloud"><span class="toggle-slider"></span></label>
+        </div>
+        <div class="setting-item">
+          <span>预下载资源</span>
+          <button class="btn btn-small btn-outline" id="btn-predownload">📥 在 Wi-Fi 下预下载</button>
+        </div>
+        <div class="setting-item">
+          <span>导出学习数据</span>
+          <button class="btn btn-small btn-outline" id="btn-export-data">📤 导出</button>
+        </div>
+        <div class="setting-item">
+          <span>导入学习数据</span>
+          <button class="btn btn-small btn-outline" id="btn-import-data">📥 导入恢复</button>
+          <span class="setting-desc" style="margin-top:4px;">从其他设备导出的 JSON 文件恢复学习进度</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ========== 视图：资源中心 ========== -->
+    <section class="view" id="view-resources">
+      <div class="resources-container">
+        <!-- 顶部统计 -->
+        <div class="resources-summary">
+          <div class="resources-summary-card">
+            <span class="resources-summary-icon">📦</span>
+            <span class="resources-summary-value" id="res-cat-count">7</span>
+            <span class="resources-summary-label">资源类别</span>
+          </div>
+          <div class="resources-summary-card">
+            <span class="resources-summary-icon">📎</span>
+            <span class="resources-summary-value" id="res-item-count">25</span>
+            <span class="resources-summary-label">资源项目</span>
+          </div>
+          <div class="resources-summary-card">
+            <span class="resources-summary-icon">📄</span>
+            <span class="resources-summary-value" id="res-offline-count">6</span>
+            <span class="resources-summary-label">可离线使用</span>
+          </div>
+          <div class="resources-summary-card">
+            <span class="resources-summary-icon" id="res-online-icon">🌐</span>
+            <span class="resources-summary-value" id="res-online-status">在线</span>
+            <span class="resources-summary-label">网络状态</span>
+          </div>
+        </div>
+
+        <!-- 阶段筛选 -->
+        <div class="resources-filter">
+          <span class="resources-filter-label">当前阶段：</span>
+          <select id="res-stage-filter" class="resources-stage-select">
+            <option value="0">全部阶段</option>
+            <option value="1">第1阶段 · 魔法森林</option>
+            <option value="2">第2阶段 · 海洋王国</option>
+            <option value="3">第3阶段 · 太空基地</option>
+            <option value="4">第4阶段 · 未来城市</option>
+            <option value="5">第5阶段 · 地球秘境</option>
+            <option value="6">第6阶段 · 初中预备岛</option>
+          </select>
+          <input type="text" id="res-search-input" class="resources-search-input" placeholder="搜索资源（如：语法、听力、KET...）" autocomplete="off" />
+          <div class="resources-search-suggestions" id="res-search-suggestions" style="display:none;position:absolute;top:100%;left:0;right:0;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:8px;max-height:200px;overflow-y:auto;z-index:100;box-shadow:0 4px 12px rgba(0,0,0,0.2);"></div>
+          <span class="resources-filter-result" id="res-filter-result"></span>
+        </div>
+
+        <!-- 资源卡片列表（JS动态生成） -->
+        <div class="resources-grid" id="resources-grid">
+          <!-- JS 动态渲染 -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+  </div><!-- /app-body -->
+
+  <!-- 底部导航（移动端） -->
+  <nav class="bottom-nav" id="bottom-nav">
+    <button class="bottom-nav-item active" data-view="map"><span>🗺️</span><span>地图</span></button>
+    <button class="bottom-nav-item" data-view="training"><span>⚔️</span><span>训练</span></button>
+    <button class="bottom-nav-item" data-view="gems"><span>💎</span><span>宝石</span></button>
+    <button class="bottom-nav-item" data-view="wishes"><span>🎁</span><span>心愿</span></button>
+    <button class="bottom-nav-item" data-view="badges"><span>🏅</span><span>徽章</span></button>
+    <button class="bottom-nav-item" data-view="resources"><span>🎒</span><span>资源</span></button>
+  </nav>
+
+</div>
+
+<!-- ==================== 全局弹窗：休息提醒 ==================== -->
+<div class="rest-overlay hidden" id="rest-overlay">
+  <div class="rest-modal">
+    <div class="rest-icon">🧚</div>
+    <h3>护眼精灵提醒</h3>
+    <p>冒险岛需要积蓄能量啦，可以现在休息，也可以 5 分钟内找个安全的地方停下</p>
+    <div class="rest-options">
+      <button class="btn btn-outline" id="btn-rest-later">5分钟后提醒</button>
+      <button class="btn btn-primary" id="btn-rest-now">现在休息</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 全局弹窗：冥想小站 ==================== -->
+<div class="meditation-overlay hidden" id="meditation-overlay">
+  <div class="meditation-modal">
+    <button class="btn-close" id="btn-meditation-close">✕</button>
+    <div class="meditation-animation">
+      <div class="breathing-circle"></div>
+    </div>
+    <h3>冥想小站</h3>
+    <p>跟随光圈一起深呼吸</p>
+    <div class="meditation-controls">
+      <button class="btn btn-small btn-outline" id="btn-nature-sound">🌿 自然音效</button>
+      <button class="btn btn-small btn-outline" id="btn-light-music">🎵 轻音乐</button>
+    </div>
+  </div>
+</div>
+
+<!-- ==================== 全局弹窗：Sparky 情绪关怀 ==================== -->
+<div class="sparky-care-overlay hidden" id="sparky-care-overlay">
+  <div class="sparky-care-modal">
+    <div class="sparky-care-icon">🐉</div>
+    <p id="sparky-care-text">我注意到你好像遇到了一些挑战，需要我帮忙吗？</p>
+    <div class="sparky-care-options">
+      <button class="btn btn-outline" data-action="joke">😂 听个英文小笑话</button>
+      <button class="btn btn-outline" data-action="meditation">🧘 去冥想小站休息</button>
+      <button class="btn btn-primary" data-action="continue">💪 继续加油，我陪着你</button>
+    </div>
+    <button class="btn btn-ghost btn-small" id="btn-care-ignore">暂时忽略</button>
+  </div>
+</div>
+
+<!-- ==================== 全局弹窗：成就解锁 ==================== -->
+<div class="achievement-toast hidden" id="achievement-toast">
+  <div class="achievement-toast-content">
+    <span class="achievement-toast-icon">🏅</span>
+    <span class="achievement-toast-text" id="achievement-toast-text"></span>
+  </div>
+</div>
+
+<!-- ==================== 离线指示器 ==================== -->
+<div class="offline-indicator hidden" id="offline-indicator">
+  <span>📡 当前离线模式 · 数据将在联网后自动同步</span>
+</div>
+
+<!-- ==================== 补给包掉落 ==================== -->
+<div class="supply-drop hidden" id="supply-drop">
+  <div class="supply-drop-content">
+    <span class="supply-icon">🎁</span>
+    <p>补给包已送达！任务已自动调整</p>
+  </div>
+</div>
+
+<!-- Lottie Web Animations -->
+<script src="https://cdn.jsdelivr.net/npm/lottie-web@5.12.2/build/player/lottie.min.js" onerror="this.onerror=null;console.warn('[Lottie] CDN加载失败，使用静态占位符');document.querySelectorAll('.lottie-container').forEach(function(el){el.innerHTML='<div style=font-size:32px;text-align:center;padding:20px;>'+(el.getAttribute('data-fallback')||'🌟')+'</div>';});"></script>
+
+<!-- Web Speech API 语音识别 -->
+<script src="js/speech.js" defer></script>
+
+<!-- ==================== 脚本 ==================== -->
+<script src="js/storage.js" defer></script>
+<script src="js/store.js" defer></script>
+<script src="js/data.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/enhance.js" defer></script>
+<script src="js/wrongbook.js" defer></script>
+<script src="js/wronggarden.js" defer></script>
+<script src="js/diagnostic.js" defer></script>
+<script src="js/achieve.js" defer></script>
+<script src="js/ai.js" defer></script>
+<script src="js/resources.js" defer></script>
+<script src="js/report.js" defer></script>
+<script src="js/app.js"></script>
+<script src="js/app-views.js"></script>
+<script src="js/app-events.js"></script>
+
+<!-- Service Worker 注册 -->
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('/sw.js').then(function (reg) {
+      console.log('[SW] Registered:', reg.scope);
+
+      // 监听 Service Worker 更新
+      reg.addEventListener('updatefound', function () {
+        var newWorker = reg.installing;
+        if (!newWorker) return;
+        newWorker.addEventListener('statechange', function () {
+          if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
+            // 新 SW 已安装，等待激活
+            if (confirm('发现新版本！是否刷新？')) {
+              newWorker.postMessage({ type: 'SKIP_WAITING' });
+              window.location.reload();
+            }
+          }
+        });
+      });
+    }).catch(function (err) {
+      console.warn('[SW] Registration failed:', err);
+    });
+
+    // 监听 SW 接管，自动刷新页面
+    var refreshing = false;
+    navigator.serviceWorker.addEventListener('controllerchange', function () {
+      if (refreshing) return;
+      refreshing = true;
+      window.location.reload();
+    });
+  });
+}
+</script>
+
+<!-- 番茄钟 + 视力保护 -->
+<div class="pomodoro-overlay" id="pomodoroOverlay" style="display:none;">
+  <div class="pomodoro-box">
+    <div class="pomodoro-title">🍅 番茄钟</div>
+      <button class="pomodoro-btn minimize" onclick="App.minimizePomodoro()" style="position:absolute;top:10px;right:10px;background:none;border:none;color:var(--text-lighter);font-size:18px;cursor:pointer;" title="最小化">▬</button>
+    <div class="pomodoro-subtitle">专注学习，休息有度</div>
+    <div class="pomodoro-timer-ring">
+      <svg width="200" height="200" viewBox="0 0 200 200"><circle class="pomodoro-ring-bg" cx="100" cy="100" r="90"/><circle class="pomodoro-ring-fill" id="pomodoroRing" cx="100" cy="100" r="90" stroke-dasharray="565.5" stroke-dashoffset="0"/></svg>
+      <div class="pomodoro-time" id="pomodoroTime">25:00</div>
+    </div>
+    <div class="pomodoro-controls">
+      <button class="pomodoro-btn start" id="pomodoroStart" onclick="App.startPomodoro()">开始专注</button>
+      <button class="pomodoro-btn pause" id="pomodoroPause" onclick="App.pausePomodoro()" style="display:none;">暂停</button>
+      <button class="pomodoro-btn reset" onclick="App.resetPomodoro()">重置</button>
+      <button class="pomodoro-btn eye-exercise" onclick="App.startEyeExercise()">👁 护眼</button>
+    </div>
+  </div>
+</div>
+<div class="eye-exercise-overlay" id="eyeExerciseOverlay" style="display:none;">
+  <div class="eye-exercise-box">
+    <h2>👁 护眼时间</h2>
+    <p>20-20-20 法则：每20分钟，看远处20秒</p>
+    <div class="eye-exercise-countdown" id="eyeCountdown">20</div>
+    <button class="pomodoro-btn reset" onclick="App.closeEyeExercise()" style="margin-top:20px;">继续学习</button>
+  </div>
+</div>
+<div class="pomodoro-mini" id="pomodoroMini" style="display:none;position:fixed;bottom:20px;right:20px;z-index:9998;background:var(--bg-secondary);border:1px solid var(--border-color);border-radius:16px;padding:12px 16px;box-shadow:0 8px 32px rgba(0,0,0,0.3);cursor:pointer;min-width:140px;text-align:center;" onclick="App.restorePomodoro()">
+  <div style="font-size:14px;">🍅 番茄钟</div>
+  <div style="font-size:24px;font-weight:bold;color:var(--accent-yellow);" id="pomodoroMiniTime">25:00</div>
+  <div style="font-size:10px;color:var(--text-lighter);">点击恢复</div>
+</div>
+</body>
+</html>

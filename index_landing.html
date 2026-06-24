@@ -1,0 +1,423 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>冒险岛英语学习系统</title>
+<style>
+:root {
+  --primary: #4A90D9;
+  --primary-dark: #357ABD;
+  --gold: #F5A623;
+  --green: #7ED321;
+  --bg: #F0F4F8;
+  --card: #fff;
+  --text: #2C3E50;
+  --text-secondary: #7F8C8D;
+  --radius: 16px;
+  --shadow: 0 4px 24px rgba(0,0,0,0.08);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+  background: linear-gradient(135deg, #E8F0FE 0%, #F0E6FF 50%, #FFF3E0 100%);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+.container {
+  width: 100%;
+  max-width: 420px;
+  text-align: center;
+}
+
+/* Logo */
+.logo-area {
+  margin-bottom: 32px;
+  animation: float 3s ease-in-out infinite;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.logo-icon {
+  font-size: 72px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.logo-title {
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.logo-subtitle {
+  font-size: 13px;
+  color: var(--text-secondary);
+}
+
+/* Cards */
+.portal-cards {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.portal-card {
+  background: var(--card);
+  border-radius: var(--radius);
+  padding: 24px 20px;
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: all 0.3s ease;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  border: 2px solid transparent;
+  position: relative;
+  overflow: hidden;
+}
+
+.portal-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 32px rgba(0,0,0,0.12);
+}
+
+.portal-card.student {
+  border-color: #4A90D9;
+  background: linear-gradient(135deg, #EBF3FB 0%, #fff 60%);
+}
+
+.portal-card.student:hover {
+  border-color: #357ABD;
+  box-shadow: 0 8px 32px rgba(74, 144, 217, 0.2);
+}
+
+.portal-card.parent {
+  border-color: #F5A623;
+  background: linear-gradient(135deg, #FFF8EC 0%, #fff 60%);
+}
+
+.portal-card.parent:hover {
+  border-color: #E09600;
+  box-shadow: 0 8px 32px rgba(245, 166, 35, 0.2);
+}
+
+.portal-icon {
+  font-size: 48px;
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+}
+
+.portal-card.student .portal-icon {
+  background: linear-gradient(135deg, #4A90D9, #6DB3F2);
+}
+
+.portal-card.parent .portal-icon {
+  background: linear-gradient(135deg, #F5A623, #F8C471);
+}
+
+.portal-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.portal-info h3 {
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text);
+  margin-bottom: 4px;
+}
+
+.portal-info p {
+  font-size: 12px;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.portal-arrow {
+  font-size: 20px;
+  color: #ccc;
+  transition: transform 0.3s;
+}
+
+.portal-card:hover .portal-arrow {
+  transform: translateX(4px);
+  color: var(--text);
+}
+
+/* Password Modal */
+.modal-overlay {
+  position: fixed;
+  top: 0; left: 0; right: 0; bottom: 0;
+  background: rgba(0,0,0,0.5);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  animation: fadeIn 0.2s ease;
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: var(--radius);
+  padding: 28px 24px;
+  width: 320px;
+  max-width: 90vw;
+  box-shadow: 0 16px 48px rgba(0,0,0,0.2);
+  text-align: center;
+  animation: slideUp 0.3s ease;
+}
+
+@keyframes slideUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.modal-icon {
+  font-size: 40px;
+  margin-bottom: 12px;
+}
+
+.modal-title {
+  font-size: 18px;
+  font-weight: 700;
+  margin-bottom: 6px;
+  color: var(--text);
+}
+
+.modal-desc {
+  font-size: 12px;
+  color: var(--text-secondary);
+  margin-bottom: 20px;
+}
+
+.modal-input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 2px solid #E0E0E0;
+  border-radius: 12px;
+  font-size: 16px;
+  text-align: center;
+  letter-spacing: 4px;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.modal-input:focus {
+  border-color: var(--primary);
+}
+
+.modal-error {
+  color: #E74C3C;
+  font-size: 12px;
+  margin-top: 8px;
+  min-height: 20px;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.modal-btn {
+  flex: 1;
+  padding: 10px;
+  border-radius: 12px;
+  border: none;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s;
+}
+
+.modal-btn.cancel {
+  background: #F0F0F0;
+  color: var(--text-secondary);
+}
+
+.modal-btn.confirm {
+  background: var(--primary);
+  color: #fff;
+}
+
+.modal-btn.confirm:hover {
+  background: var(--primary-dark);
+}
+
+/* Footer */
+.footer-info {
+  font-size: 11px;
+  color: var(--text-secondary);
+  opacity: 0.7;
+  margin-top: 8px;
+}
+
+/* Deploy info */
+.deploy-info {
+  background: #fff;
+  border-radius: 12px;
+  padding: 12px 16px;
+  margin-top: 20px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+  text-align: left;
+  font-size: 12px;
+  color: var(--text-secondary);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deploy-info .icon {
+  font-size: 20px;
+  flex-shrink: 0;
+}
+
+.deploy-info strong {
+  color: var(--text);
+}
+
+/* Responsive */
+@media (max-width: 360px) {
+  .logo-icon { font-size: 56px; }
+  .logo-title { font-size: 20px; }
+  .portal-card { padding: 18px 14px; }
+  .portal-icon { font-size: 36px; width: 52px; height: 52px; }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <!-- Logo -->
+  <div class="logo-area">
+    <span class="logo-icon">🏰</span>
+    <div class="logo-title">冒险岛英语</div>
+    <div class="logo-subtitle">上海四年级优等生 · 超前进阶学习系统</div>
+  </div>
+
+  <!-- Portal Cards -->
+  <div class="portal-cards">
+    <!-- 学生入口 -->
+    <div class="portal-card student" onclick="enterStudent()">
+      <div class="portal-icon">🎒</div>
+      <div class="portal-info">
+        <h3>学生入口</h3>
+        <p>开始冒险岛英语学习之旅 · 听力 · 口语 · 阅读 · 写作 · 默写</p>
+      </div>
+      <div class="portal-arrow">→</div>
+    </div>
+
+    <!-- 家长入口 -->
+    <div class="portal-card parent" onclick="showParentPassword()">
+      <div class="portal-icon">🛡️</div>
+      <div class="portal-info">
+        <h3>家长监护中心</h3>
+        <p>学情简报 · 学习者画像 · 周末实验室 · 心愿管理 · 预警中心</p>
+      </div>
+      <div class="portal-arrow">→</div>
+    </div>
+  </div>
+
+  <!-- 部署信息 -->
+  <div class="deploy-info">
+    <span class="icon">💻</span>
+    <div>
+      <strong>单机部署</strong> — 本系统为纯静态文件，无需服务器。<br>
+      拷贝整个文件夹到任意电脑即可使用，学习进度支持导出/导入迁移。
+    </div>
+  </div>
+
+  <div class="footer-info">
+    v1.0.0 · 离线可用 · 数据存储于浏览器本地
+  </div>
+</div>
+
+<!-- 密码弹窗 -->
+<div class="modal-overlay" id="passwordModal" style="display:none;">
+  <div class="modal-box">
+    <div class="modal-icon">🔐</div>
+    <div class="modal-title">家长验证</div>
+    <div class="modal-desc">请输入监护密码进入家长中心</div>
+    <input type="password" class="modal-input" id="passwordInput" placeholder="****" maxlength="20" autocomplete="off" onkeydown="if(event.key==='Enter') verifyParentPassword()">
+    <div class="modal-error" id="passwordError"></div>
+    <div class="modal-actions">
+      <button class="modal-btn cancel" onclick="closePasswordModal()">取消</button>
+      <button class="modal-btn confirm" onclick="verifyParentPassword()">确认进入</button>
+    </div>
+  </div>
+</div>
+
+<script>
+// 默认密码（首次使用可修改）
+var PARENT_PASSWORD = 'elite2024';
+
+// 从 localStorage 读取自定义密码
+(function() {
+  try {
+    var saved = localStorage.getItem('elite_english_parentPassword');
+    if (saved) PARENT_PASSWORD = saved;
+  } catch(e) {}
+})();
+
+function enterStudent() {
+  window.location.href = 'index.html';
+}
+
+function showParentPassword() {
+  document.getElementById('passwordModal').style.display = 'flex';
+  document.getElementById('passwordInput').value = '';
+  document.getElementById('passwordError').textContent = '';
+  setTimeout(function() {
+    document.getElementById('passwordInput').focus();
+  }, 100);
+}
+
+function closePasswordModal() {
+  document.getElementById('passwordModal').style.display = 'none';
+}
+
+function verifyParentPassword() {
+  var input = document.getElementById('passwordInput').value.trim();
+  if (input === PARENT_PASSWORD) {
+    document.getElementById('passwordModal').style.display = 'none';
+    window.location.href = 'parent.html';
+  } else {
+    document.getElementById('passwordError').textContent = '密码错误，请重试';
+    document.getElementById('passwordInput').value = '';
+    document.getElementById('passwordInput').focus();
+  }
+}
+
+// 点击遮罩关闭
+document.getElementById('passwordModal').addEventListener('click', function(e) {
+  if (e.target === this) closePasswordModal();
+});
+</script>
+
+</body>
+</html>

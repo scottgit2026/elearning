@@ -1,0 +1,31 @@
+{
+  "passed": 81,
+  "failed": 1,
+  "errors": [
+    {
+      "test": "P0-01-06: 无控制台错误",
+      "error": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    }
+  ],
+  "screenshots": [
+    "d:\\3\\En\\test_output\\screenshots\\P0_01_init_1781786359880.png",
+    "d:\\3\\En\\test_output\\screenshots\\P0_02_bottom_nav_1781786373606.png",
+    "d:\\3\\En\\test_output\\screenshots\\P0_03_map_1781786376009.png",
+    "d:\\3\\En\\test_output\\screenshots\\P0_04_training_1781786378787.png",
+    "d:\\3\\En\\test_output\\screenshots\\P0_06_wrongbook_1781786381921.png",
+    "d:\\3\\En\\test_output\\screenshots\\P1_01_resources_1781786384288.png",
+    "d:\\3\\En\\test_output\\screenshots\\P1_02_diagnostic_1781786391044.png",
+    "d:\\3\\En\\test_output\\screenshots\\P1_03_parent_1781786392447.png",
+    "d:\\3\\En\\test_output\\screenshots\\P1_04_garden_1781786395832.png",
+    "d:\\3\\En\\test_output\\screenshots\\P1_05_badges_1781786398160.png",
+    "d:\\3\\En\\test_output\\screenshots\\P2_mobile_1781786409829.png",
+    "d:\\3\\En\\test_output\\screenshots\\P2_printable_1781786410558.png"
+  ],
+  "startTime": "2026-06-18T12:39:17.216Z",
+  "endTime": "2026-06-18T12:40:10.828Z",
+  "consoleErrors": [
+    "Failed to load resource: the server responded with a status of 404 (Not Found)"
+  ],
+  "total": 82,
+  "passRate": "98.8%"
+}

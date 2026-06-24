@@ -1,0 +1,292 @@
+{
+  "timestamp": "2026-06-18T23:57:32.557Z",
+  "browsers": {
+    "chromium": {
+      "name": "Chromium",
+      "passed": 19,
+      "failed": 0,
+      "errors": [],
+      "tests": {
+        "页面加载": {
+          "passed": true,
+          "error": null
+        },
+        "侧边栏存在": {
+          "passed": true,
+          "error": null
+        },
+        "导航项≥14": {
+          "passed": true,
+          "error": "实际: 14"
+        },
+        "视图切换-map": {
+          "passed": true,
+          "error": null
+        },
+        "视图切换-training": {
+          "passed": true,
+          "error": null
+        },
+        "视图切换-wrongbook": {
+          "passed": true,
+          "error": null
+        },
+        "视图切换-garden": {
+          "passed": true,
+          "error": null
+        },
+        "视图切换-diagnostic": {
+          "passed": true,
+          "error": null
+        },
+        "视图切换-resources": {
+          "passed": true,
+          "error": null
+        },
+        "localStorage读写": {
+          "passed": true,
+          "error": null
+        },
+        "IndexedDB可用": {
+          "passed": true,
+          "error": null
+        },
+        "SpeechRecognition": {
+          "passed": true,
+          "error": null
+        },
+        "SpeechSynthesis": {
+          "passed": true,
+          "error": null
+        },
+        "ServiceWorker支持": {
+          "passed": true,
+          "error": null
+        },
+        "CSS Grid": {
+          "passed": true,
+          "error": null
+        },
+        "CSS Flexbox": {
+          "passed": true,
+          "error": null
+        },
+        "CSS Animations": {
+          "passed": true,
+          "error": null
+        },
+        "CSS Variables": {
+          "passed": true,
+          "error": null
+        },
+        "控制台零错误": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "consoleErrors": []
+    },
+    "firefox": {
+      "name": "Firefox",
+      "passed": 18,
+      "failed": 1,
+      "errors": [
+        {
+          "test": "SpeechRecognition",
+          "error": null
+        }
+      ],
+      "tests": {
+        "页面加载": {
+          "passed": true,
+          "error": null
+        },
+        "侧边栏存在": {
+          "passed": true,
+          "error": null
+        },
+        "导航项≥14": {
+          "passed": true,
+          "error": "实际: 14"
+        },
+        "视图切换-map": {
+          "passed": true,
+          "error": null
+        },
+        "视图切换-training": {
+          "passed": true,
+          "error": null
+        },
+        "视图切换-wrongbook": {
+          "passed": true,
+          "error": null
+        },
+        "视图切换-garden": {
+          "passed": true,
+          "error": null
+        },
+        "视图切换-diagnostic": {
+          "passed": true,
+          "error": null
+        },
+        "视图切换-resources": {
+          "passed": true,
+          "error": null
+        },
+        "localStorage读写": {
+          "passed": true,
+          "error": null
+        },
+        "IndexedDB可用": {
+          "passed": true,
+          "error": null
+        },
+        "SpeechRecognition": {
+          "passed": false,
+          "error": null
+        },
+        "SpeechSynthesis": {
+          "passed": true,
+          "error": null
+        },
+        "ServiceWorker支持": {
+          "passed": true,
+          "error": null
+        },
+        "CSS Grid": {
+          "passed": true,
+          "error": null
+        },
+        "CSS Flexbox": {
+          "passed": true,
+          "error": null
+        },
+        "CSS Animations": {
+          "passed": true,
+          "error": null
+        },
+        "CSS Variables": {
+          "passed": true,
+          "error": null
+        },
+        "控制台零错误": {
+          "passed": true,
+          "error": ""
+        }
+      },
+      "consoleErrors": []
+    },
+    "webkit": {
+      "name": "WebKit (Safari)",
+      "passed": 16,
+      "failed": 3,
+      "errors": [
+        {
+          "test": "SpeechRecognition",
+          "error": null
+        },
+        {
+          "test": "SpeechSynthesis",
+          "error": null
+        },
+        {
+          "test": "控制台零错误",
+          "error": "Failed to load resource: the server responded with a status of 403 (Forbidden); Cancelled load to https://quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E4%BA%94%E5%B9%B4%E7%BA%A7&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.; /quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E4%BA%94%E5%B9%B4%E7%BA%A7&type=sets due to access control checks.; Failed to load resource: Cancelled load to https://quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E4%BA%94%E5%B9%B4%E7%BA%A7&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.; Cancelled load to https://quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E5%9B%9B%E5%B9%B4%E7%BA%A7&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.; /quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E5%9B%9B%E5%B9%B4%E7%BA%A7&type=sets due to access control checks.; Failed to load resource: Cancelled load to https://quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E5%9B%9B%E5%B9%B4%E7%BA%A7&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.; Cancelled load to https://quizlet.com/search?query=KET+vocabulary&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.; /quizlet.com/search?query=KET+vocabulary&type=sets due to access control checks.; Failed to load resource: Cancelled load to https://quizlet.com/search?query=KET+vocabulary&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.; Cancelled load to https://quizlet.com/search?query=%E5%B8%B8%E8%A7%81%E8%8B%B1%E8%AF%AD%E6%98%93%E9%94%99%E8%AF%8D&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.; /quizlet.com/search?query=%E5%B8%B8%E8%A7%81%E8%8B%B1%E8%AF%AD%E6%98%93%E9%94%99%E8%AF%8D&type=sets due to access control checks.; Failed to load resource: Cancelled load to https://quizlet.com/search?query=%E5%B8%B8%E8%A7%81%E8%8B%B1%E8%AF%AD%E6%98%93%E9%94%99%E8%AF%8D&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header."
+        }
+      ],
+      "tests": {
+        "页面加载": {
+          "passed": true,
+          "error": null
+        },
+        "侧边栏存在": {
+          "passed": true,
+          "error": null
+        },
+        "导航项≥14": {
+          "passed": true,
+          "error": "实际: 14"
+        },
+        "视图切换-map": {
+          "passed": true,
+          "error": null
+        },
+        "视图切换-training": {
+          "passed": true,
+          "error": null
+        },
+        "视图切换-wrongbook": {
+          "passed": true,
+          "error": null
+        },
+        "视图切换-garden": {
+          "passed": true,
+          "error": null
+        },
+        "视图切换-diagnostic": {
+          "passed": true,
+          "error": null
+        },
+        "视图切换-resources": {
+          "passed": true,
+          "error": null
+        },
+        "localStorage读写": {
+          "passed": true,
+          "error": null
+        },
+        "IndexedDB可用": {
+          "passed": true,
+          "error": null
+        },
+        "SpeechRecognition": {
+          "passed": false,
+          "error": null
+        },
+        "SpeechSynthesis": {
+          "passed": false,
+          "error": null
+        },
+        "ServiceWorker支持": {
+          "passed": true,
+          "error": null
+        },
+        "CSS Grid": {
+          "passed": true,
+          "error": null
+        },
+        "CSS Flexbox": {
+          "passed": true,
+          "error": null
+        },
+        "CSS Animations": {
+          "passed": true,
+          "error": null
+        },
+        "CSS Variables": {
+          "passed": true,
+          "error": null
+        },
+        "控制台零错误": {
+          "passed": false,
+          "error": "Failed to load resource: the server responded with a status of 403 (Forbidden); Cancelled load to https://quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E4%BA%94%E5%B9%B4%E7%BA%A7&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.; /quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E4%BA%94%E5%B9%B4%E7%BA%A7&type=sets due to access control checks.; Failed to load resource: Cancelled load to https://quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E4%BA%94%E5%B9%B4%E7%BA%A7&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.; Cancelled load to https://quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E5%9B%9B%E5%B9%B4%E7%BA%A7&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.; /quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E5%9B%9B%E5%B9%B4%E7%BA%A7&type=sets due to access control checks.; Failed to load resource: Cancelled load to https://quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E5%9B%9B%E5%B9%B4%E7%BA%A7&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.; Cancelled load to https://quizlet.com/search?query=KET+vocabulary&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.; /quizlet.com/search?query=KET+vocabulary&type=sets due to access control checks.; Failed to load resource: Cancelled load to https://quizlet.com/search?query=KET+vocabulary&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.; Cancelled load to https://quizlet.com/search?query=%E5%B8%B8%E8%A7%81%E8%8B%B1%E8%AF%AD%E6%98%93%E9%94%99%E8%AF%8D&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.; /quizlet.com/search?query=%E5%B8%B8%E8%A7%81%E8%8B%B1%E8%AF%AD%E6%98%93%E9%94%99%E8%AF%8D&type=sets due to access control checks.; Failed to load resource: Cancelled load to https://quizlet.com/search?query=%E5%B8%B8%E8%A7%81%E8%8B%B1%E8%AF%AD%E6%98%93%E9%94%99%E8%AF%8D&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header."
+        }
+      },
+      "consoleErrors": [
+        "Failed to load resource: the server responded with a status of 403 (Forbidden)",
+        "Cancelled load to https://quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E4%BA%94%E5%B9%B4%E7%BA%A7&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.",
+        "/quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E4%BA%94%E5%B9%B4%E7%BA%A7&type=sets due to access control checks.",
+        "Failed to load resource: Cancelled load to https://quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E4%BA%94%E5%B9%B4%E7%BA%A7&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.",
+        "Cancelled load to https://quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E5%9B%9B%E5%B9%B4%E7%BA%A7&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.",
+        "/quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E5%9B%9B%E5%B9%B4%E7%BA%A7&type=sets due to access control checks.",
+        "Failed to load resource: Cancelled load to https://quizlet.com/search?query=%E6%B2%AA%E6%95%99%E7%89%9B%E6%B4%A5%E8%8B%B1%E8%AF%AD+%E5%9B%9B%E5%B9%B4%E7%BA%A7&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.",
+        "Cancelled load to https://quizlet.com/search?query=KET+vocabulary&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.",
+        "/quizlet.com/search?query=KET+vocabulary&type=sets due to access control checks.",
+        "Failed to load resource: Cancelled load to https://quizlet.com/search?query=KET+vocabulary&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.",
+        "Cancelled load to https://quizlet.com/search?query=%E5%B8%B8%E8%A7%81%E8%8B%B1%E8%AF%AD%E6%98%93%E9%94%99%E8%AF%8D&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header.",
+        "/quizlet.com/search?query=%E5%B8%B8%E8%A7%81%E8%8B%B1%E8%AF%AD%E6%98%93%E9%94%99%E8%AF%8D&type=sets due to access control checks.",
+        "Failed to load resource: Cancelled load to https://quizlet.com/search?query=%E5%B8%B8%E8%A7%81%E8%8B%B1%E8%AF%AD%E6%98%93%E9%94%99%E8%AF%8D&type=sets because it violates the resource's Cross-Origin-Resource-Policy response header."
+      ]
+    }
+  }
+}
